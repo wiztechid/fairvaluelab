@@ -1,7 +1,7 @@
 {
   "ticker": "UCID.JK",
   "name": "PT Uni-Charm Indonesia Tbk",
-  "asOf": "2026-11-27T19:09:30.026552+00:00",
+  "asOf": "2026-11-30T22:50:52.866369+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,11 +18,11 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 617.8459077870916,
-    "base": 860.3600484297353,
-    "bull": 1143.539938435804,
-    "dispersion": 0.019475592290422443,
-    "agreement": "HIGH",
+    "bear": 469.2613208590676,
+    "base": 662.7078452180754,
+    "bull": 908.628550323922,
+    "dispersion": 0.2869403719930448,
+    "agreement": "MEDIUM",
     "available": true,
     "indicative": false,
     "referenceOnly": false,
@@ -42,7 +42,7 @@
       "warning": "Porsi nilai jangka panjang tinggi",
       "explanation": "Estimasi nilai saham dari arus kas masa depan yang didiskontokan.",
       "included": true,
-      "normalizedWeight": 0.6,
+      "normalizedWeight": 0.33442622950819667,
       "qcStatus": "VALID"
     },
     {
@@ -57,10 +57,9 @@
       "bands": null,
       "warning": null,
       "explanation": "Free cash flow per saham dibandingkan required cash yield.",
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "OUTLIER",
-      "qcReason": "Ditolak cross-method outlier: deviasi 1.30x dari median metode."
+      "included": true,
+      "normalizedWeight": 0.26557377049180325,
+      "qcStatus": "VALID"
     },
     {
       "name": "Historical PBV 5Y",
@@ -79,13 +78,53 @@
         "minus1": 615.6389469989857,
         "base": 843.6040269035498,
         "plus1": 1071.569106808114,
-        "coverageYears": 4.993839835728953
+        "coverageYears": 4.999315537303217
       },
       "warning": null,
       "explanation": "BVPS tervalidasi dikalikan median P/BV historis 5 tahun.",
       "included": true,
-      "normalizedWeight": 0.4000000000000001,
+      "normalizedWeight": 0.13053613053613053,
       "qcStatus": "VALID"
+    },
+    {
+      "name": "Historical Dividend Yield",
+      "family": "income",
+      "bear": 270.0494927293535,
+      "base": 380.50440592844836,
+      "bull": 643.8503243951303,
+      "confidence": 0.68,
+      "relevance": 0.85,
+      "rawWeight": 0.5780000000000001,
+      "bands": {
+        "mean": 0.01753420958088617,
+        "sd": 0.007171794983568214
+      },
+      "warning": null,
+      "explanation": "Dividend per saham terbaru terhadap median dividend yield historis 5 tahun.",
+      "included": true,
+      "normalizedWeight": 0.2694638694638695,
+      "qcStatus": "VALID"
+    },
+    {
+      "name": "Earnings Power Value",
+      "family": "earnings_power",
+      "bear": 2477.5028789481426,
+      "base": 3176.2857422412085,
+      "bull": 3875.0686055342744,
+      "confidence": 0.72,
+      "relevance": 1.0,
+      "rawWeight": 0.72,
+      "warning": null,
+      "explanation": "No-growth earnings power: EPS tervalidasi dikapitalisasi dengan required return. Growth tidak dipakai sebagai pengerek nilai.",
+      "bands": {
+        "eps": 333.5100029353269,
+        "requiredReturn": 0.105
+      },
+      "included": false,
+      "normalizedWeight": 0,
+      "qcStatus": "OUTLIER",
+      "countsForIndependence": true,
+      "qcReason": "Ditolak cross-method outlier: deviasi 3.77x dari median metode."
     }
   ],
   "dcfDiagnostics": {
@@ -98,12 +137,12 @@
     "terminalGrowth": 0.035
   },
   "technical": {
-    "ma20": 388.5,
-    "ma50": 436.88,
-    "ma200": 421.635,
-    "rsi14": 37.5,
-    "return1m": -0.14414414414414412,
-    "return3m": -0.24752475247524752
+    "ma20": 385.4,
+    "ma50": 431.8,
+    "ma200": 421.205,
+    "rsi14": 25.0,
+    "return1m": -0.06862745098039214,
+    "return3m": -0.23694779116465858
   },
   "quality": {
     "cashConversion": null,
@@ -113,26 +152,26 @@
     "availableInputs": 6,
     "totalInputs": 7,
     "guards": [
-      "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan."
+      "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
+      "EPS TTM dipulihkan dengan cross-check Yahoo TTM cross-check: 333.5100 per saham."
     ],
-    "historyYears": 4.993839835728953,
-    "validMethodCount": 2,
-    "independentFamilies": 2,
-    "diagnosticCount": 3,
+    "historyYears": 4.999315537303217,
+    "validMethodCount": 4,
+    "independentFamilies": 3,
+    "diagnosticCount": 2,
     "outlierMethodCount": 1,
-    "reviewFlags": [
-      "LARGE_MARKET_GAP"
-    ],
-    "valuationConfidence": 48,
+    "reviewFlags": [],
+    "valuationConfidence": 70,
     "familyConsensus": [
       {
         "family": "cashflow",
         "methods": [
-          "DCF"
+          "DCF",
+          "FCF Yield"
         ],
-        "bear": 620.0528685751974,
-        "base": 877.116069955921,
-        "bull": 1215.5107700634942,
+        "bear": 522.0955228488635,
+        "base": 764.0151028222278,
+        "bull": 1010.466219768522,
         "weight": 0.25
       },
       {
@@ -144,78 +183,111 @@
         "base": 843.6040269035498,
         "bull": 1071.569106808114,
         "weight": 0.25
+      },
+      {
+        "family": "income",
+        "methods": [
+          "Historical Dividend Yield"
+        ],
+        "bear": 270.0494927293535,
+        "base": 380.50440592844836,
+        "bull": 643.8503243951303,
+        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 2,
-    "crossFamilySpreadRatio": 1.0397248495545681,
+    "familyConsensusCount": 3,
+    "crossFamilySpreadRatio": 2.2170676968775616,
     "forensicChecks": []
   },
   "raw": {
-    "epsTTM": null,
+    "epsTTM": 333.5100029353269,
     "bvps": 1112.2996705723126,
     "currentPE": null,
     "currentPBV": 0.34163455231851164,
     "roe": -0.20034,
     "fcf": 282073759744.0,
-    "growthNormalized": 0.0037168950646581933,
+    "growthNormalized": 0.25,
     "costOfEquity": 0.105,
     "terminalGrowth": 0.035,
-    "marketCap": 1562871201792.0,
+    "marketCap": 1579497553920.0,
     "shares": 4156572300.0,
     "quoteCurrency": "IDR",
     "financialCurrency": "IDR",
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
+    "epsCandidates": [
+      {
+        "source": "Yahoo trailingEps",
+        "value": 333.51
+      },
+      {
+        "source": "Price / Yahoo trailingPE",
+        "value": 333.5100058706538
+      }
+    ],
+    "epsSource": "Yahoo TTM cross-check",
     "growthNormalizedLegacy": 0.0037168950646581933,
-    "growthNormalizedQuarterly": null
+    "growthNormalizedQuarterly": 0.25
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "0a0e26b30e1282da40caa4882054f9b302f45f0d",
+  "engineCommit": "6f02ac93c160168abf6c69116366585b0603aabe",
   "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
     {
-      "name": "P/E & Graham",
-      "family": "earnings",
-      "status": "NOT_APPLICABLE",
-      "reason": "EPS tidak tersedia/tervalidasi.",
-      "inputs": {}
-    },
-    {
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
+      "status": "NEGATIVE",
+      "reason": "EBITDA negatif/nol.",
+      "inputs": {
+        "ebitda": -736105000000.0
+      }
     },
     {
-      "name": "Historical Dividend Yield",
-      "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
-      "inputs": {}
+      "name": "Graham Number",
+      "family": "fundamental",
+      "status": "OUTLIER",
+      "reason": "Hasil di luar economic sanity guard 0,05x–5x harga pasar.",
+      "inputs": {
+        "bear": 2311.248181421568,
+        "base": 2889.06022677696,
+        "bull": 3466.872272132352,
+        "price": 380.0
+      }
     }
   ],
   "quarterlyNormalization": {
-    "status": "INSUFFICIENT",
-    "sustainableGrowth": null,
-    "confidence": 0.25,
+    "status": "LIMITED",
+    "sustainableGrowth": 0.25,
+    "confidence": 0.48,
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 2,
+            "growth": 0.1678189656507465
+          }
+        ],
+        "normalGrowth": 0.1678189656507465,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebitda": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 2,
+            "growth": 8.62984418697563
+          }
+        ],
+        "normalGrowth": 1.5,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebit": {
         "observations": [],
@@ -236,14 +308,27 @@
         "validGrowthCount": 0
       },
       "freeCashFlow": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 2,
+            "growth": 1.3888799661259474
+          }
+        ],
+        "normalGrowth": 1.3888799661259474,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       }
     },
-    "latestStatementPeriod": null,
-    "latestGrowthObservationPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2026,
+      "quarter": 3,
+      "periodEnd": "2026-09-30"
+    },
+    "latestGrowthObservationPeriod": {
+      "year": 2026,
+      "quarter": 2
+    },
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."
@@ -268,7 +353,7 @@
     "required": false,
     "status": "PASS",
     "reason": null,
-    "baseToPrice": 2.2641053906045667,
+    "baseToPrice": 1.7439680137317772,
     "thresholds": {
       "low": 0.25,
       "high": 3.0
