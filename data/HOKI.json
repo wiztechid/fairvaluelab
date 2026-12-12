@@ -1,7 +1,7 @@
 {
   "ticker": "HOKI.JK",
   "name": "PT Buyung Poetra Sembada Tbk",
-  "asOf": "2026-12-10T00:18:44.067492+00:00",
+  "asOf": "2026-12-12T02:42:38.637342+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,10 +18,10 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 73.25613564863768,
-    "base": 105.2332779381699,
-    "bull": 143.18382547637475,
-    "dispersion": 0.2825515541980375,
+    "bear": 67.96321962477765,
+    "base": 90.9015718955749,
+    "bull": 116.54319174850589,
+    "dispersion": 0.231772527867101,
     "agreement": "MEDIUM",
     "available": true,
     "indicative": false,
@@ -78,38 +78,13 @@
         "minus1": 81.5524097838862,
         "base": 110.57644056384957,
         "plus1": 139.60047134381296,
-        "coverageYears": 4.999315537303217
+        "coverageYears": 4.993839835728953
       },
       "warning": null,
       "explanation": "BVPS tervalidasi dikalikan median P/BV historis 5 tahun.",
       "included": true,
-      "normalizedWeight": 0.18122977346278324,
+      "normalizedWeight": 0.4000000000000001,
       "qcStatus": "VALID"
-    },
-    {
-      "name": "EV / Sales",
-      "family": "revenue",
-      "bear": 83.84196769635777,
-      "base": 133.89669002335987,
-      "bull": 196.46509293211244,
-      "confidence": 0.52,
-      "relevance": 0.65,
-      "rawWeight": 0.338,
-      "warning": null,
-      "explanation": "Fallback revenue valuation untuk bisnis dengan laba belum defensible; confidence sengaja dibatasi.",
-      "bands": {
-        "revenue": 1211043057867.0,
-        "netDebt": 36328312937.0,
-        "multipleBand": [
-          0.7,
-          1.1,
-          1.6
-        ]
-      },
-      "included": true,
-      "normalizedWeight": 0.21877022653721695,
-      "qcStatus": "VALID",
-      "countsForIndependence": true
     }
   ],
   "dcfDiagnostics": {
@@ -123,8 +98,8 @@
   },
   "technical": {
     "ma20": 32.1,
-    "ma50": 35.58,
-    "ma200": 53.85,
+    "ma50": 35.28,
+    "ma200": 53.415,
     "rsi14": 50.0,
     "return1m": 0.0,
     "return3m": -0.4285714285714286
@@ -140,16 +115,15 @@
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
       "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten."
     ],
-    "historyYears": 4.999315537303217,
-    "validMethodCount": 4,
-    "independentFamilies": 3,
+    "historyYears": 4.993839835728953,
+    "validMethodCount": 3,
+    "independentFamilies": 2,
     "diagnosticCount": 3,
     "outlierMethodCount": 0,
     "reviewFlags": [
-      "LARGE_MARKET_GAP",
-      "FORENSIC_EXTREME"
+      "LARGE_MARKET_GAP"
     ],
-    "valuationConfidence": 33,
+    "valuationConfidence": 41,
     "familyConsensus": [
       {
         "family": "cashflow",
@@ -171,23 +145,11 @@
         "base": 110.57644056384957,
         "bull": 139.60047134381296,
         "weight": 0.25
-      },
-      {
-        "family": "revenue",
-        "methods": [
-          "EV / Sales"
-        ],
-        "bear": 83.84196769635777,
-        "base": 133.89669002335987,
-        "bull": 196.46509293211244,
-        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 3,
-    "crossFamilySpreadRatio": 1.879866453962719,
-    "forensicChecks": [
-      "NON_POSITIVE_EARNINGS"
-    ]
+    "familyConsensusCount": 2,
+    "crossFamilySpreadRatio": 1.5524576535709587,
+    "forensicChecks": []
   },
   "raw": {
     "epsTTM": null,
@@ -213,8 +175,8 @@
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "8d9d13c6a71469fb3affd09a8be0c55054c05f4b",
-  "analysisStatus": "REVIEW",
+  "engineCommit": "45cba55b3690c3f9d1ec5f16d43ae6fea8d490b7",
+  "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
     {
@@ -227,23 +189,16 @@
     {
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
-      "status": "NEGATIVE",
-      "reason": "EBITDA negatif/nol.",
-      "inputs": {
-        "ebitda": -6547707383.0
-      }
+      "status": "NOT_APPLICABLE",
+      "reason": "EBITDA tidak tersedia.",
+      "inputs": {}
     },
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "OUTLIER",
-      "reason": "Hasil di luar economic sanity guard 0,05x–5x harga pasar.",
-      "inputs": {
-        "bear": 98.49526401147371,
-        "base": 136.0,
-        "bull": 200.0,
-        "price": 32.0
-      }
+      "status": "INVALID",
+      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "inputs": {}
     }
   ],
   "quarterlyNormalization": {
@@ -253,16 +208,10 @@
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [
-          {
-            "year": 2026,
-            "quarter": 3,
-            "growth": -0.602933561759363
-          }
-        ],
-        "normalGrowth": -0.602933561759363,
+        "observations": [],
+        "normalGrowth": null,
         "outliersRemoved": [],
-        "validGrowthCount": 1
+        "validGrowthCount": 0
       },
       "ebitda": {
         "observations": [],
@@ -289,27 +238,14 @@
         "validGrowthCount": 0
       },
       "freeCashFlow": {
-        "observations": [
-          {
-            "year": 2026,
-            "quarter": 3,
-            "growth": -0.8335900379092822
-          }
-        ],
-        "normalGrowth": -0.75,
+        "observations": [],
+        "normalGrowth": null,
         "outliersRemoved": [],
-        "validGrowthCount": 1
+        "validGrowthCount": 0
       }
     },
-    "latestStatementPeriod": {
-      "year": 2026,
-      "quarter": 3,
-      "periodEnd": "2026-09-30"
-    },
-    "latestGrowthObservationPeriod": {
-      "year": 2026,
-      "quarter": 3
-    },
+    "latestStatementPeriod": null,
+    "latestGrowthObservationPeriod": null,
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."
@@ -331,18 +267,14 @@
     "consensus": "One consensus vote per independent family; cross-family disagreement is preserved as uncertainty."
   },
   "valuationReview": {
-    "required": true,
-    "status": "REVIEW",
-    "reason": "FORENSIC_EXTREME",
-    "baseToPrice": 3.2885399355678095,
+    "required": false,
+    "status": "PASS",
+    "reason": null,
+    "baseToPrice": 2.8406741217367157,
     "thresholds": {
       "low": 0.25,
       "high": 3.0
-    },
-    "forensicChecks": [
-      "NON_POSITIVE_EARNINGS"
-    ],
-    "policy": "Extreme market divergence requires forensic review; market price never anchors FV."
+    }
   },
   "engineGeneration": "3.19-sector-waterfall",
   "qcVersion": "3.20-family-consensus-qc"

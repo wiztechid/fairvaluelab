@@ -1,7 +1,7 @@
 {
   "ticker": "ATLA.JK",
   "name": "PT Atlantis Subsea Indonesia Tbk",
-  "asOf": "2026-12-10T00:14:32.139813+00:00",
+  "asOf": "2026-12-12T02:39:39.157044+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,11 +18,11 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 17.464980645644296,
-    "base": 20.059708812075552,
-    "bull": 22.65443697850681,
-    "dispersion": 0.2734838735179462,
-    "agreement": "MEDIUM",
+    "bear": 4.112425396080083,
+    "base": 5.074891714992692,
+    "bull": 6.242281142038774,
+    "dispersion": 0.6616817898395269,
+    "agreement": "LOW",
     "available": true,
     "indicative": false,
     "referenceOnly": false,
@@ -30,59 +30,11 @@
   },
   "methods": [
     {
-      "name": "Historical P/E 3Y",
-      "family": "earnings",
-      "bear": 20.654844542956454,
-      "base": 22.450917981474404,
-      "bull": 24.24699141999236,
-      "confidence": 0.72,
-      "relevance": 1.0,
-      "rawWeight": 0.72,
-      "bands": {
-        "mean": 83.151548599232,
-        "sd": 6.6521238879385605,
-        "current": 59.259259629629625,
-        "sampleCount": 281,
-        "adaptive": true,
-        "hardCap": null,
-        "epsSource": "Yahoo TTM cross-check"
-      },
-      "warning": "HIGH MULTIPLE · P/E >60x diterima karena konsisten dengan distribusi historis emiten; confidence diturunkan.",
-      "explanation": "EPS TTM tervalidasi (Yahoo TTM cross-check) × median P/E historis 3 tahun. Outlier dinilai relatif terhadap histori emiten.",
-      "included": true,
-      "normalizedWeight": 0.2228757158334623,
-      "qcStatus": "VALID"
-    },
-    {
-      "name": "Historical P/E 5Y",
-      "family": "earnings",
-      "bear": 20.654844542956454,
-      "base": 22.450917981474404,
-      "bull": 24.24699141999236,
-      "confidence": 0.72,
-      "relevance": 1.0,
-      "rawWeight": 0.72,
-      "bands": {
-        "mean": 83.151548599232,
-        "sd": 6.6521238879385605,
-        "current": 59.259259629629625,
-        "sampleCount": 281,
-        "adaptive": true,
-        "hardCap": null,
-        "epsSource": "Yahoo TTM cross-check"
-      },
-      "warning": "HIGH MULTIPLE · P/E >60x diterima karena konsisten dengan distribusi historis emiten; confidence diturunkan.",
-      "explanation": "EPS TTM tervalidasi (Yahoo TTM cross-check) × median P/E historis 5 tahun. Outlier dinilai relatif terhadap histori emiten.",
-      "included": true,
-      "normalizedWeight": 0.2228757158334623,
-      "qcStatus": "VALID"
-    },
-    {
       "name": "Graham Number",
       "family": "fundamental",
-      "bear": 10.296070541895247,
-      "base": 12.870088177369059,
-      "bull": 15.44410581284287,
+      "bear": 15.365243953463839,
+      "base": 19.206554941829797,
+      "bull": 23.047865930195755,
       "confidence": 0.6,
       "relevance": 0.15,
       "rawWeight": 0.09,
@@ -90,74 +42,74 @@
       "warning": "Cross-check konservatif; tidak dihitung sebagai keluarga independen.",
       "explanation": "Cross-check konservatif berbasis EPS dan BVPS tervalidasi.",
       "included": true,
-      "normalizedWeight": 0.027859464479182788,
+      "normalizedWeight": 0.040677966101694905,
       "qcStatus": "VALID",
       "countsForIndependence": false
     },
     {
-      "name": "Forward Earnings Power",
-      "family": "forward_earnings",
-      "bear": 22.967289095048322,
-      "base": 26.099192153464,
-      "bull": 29.23109521187968,
-      "confidence": 0.76,
+      "name": "Mid-Cycle Earnings",
+      "family": "earnings_midcycle",
+      "bear": 2.974989692522513,
+      "base": 4.164985569531518,
+      "bull": 5.354981446540523,
+      "confidence": 0.66,
       "relevance": 1.05,
-      "rawWeight": 0.798,
-      "warning": "HIGH MULTIPLE · confidence diturunkan.",
-      "explanation": "Forward EPS memakai normalized sustainable growth dan adaptive historical P/E.",
+      "rawWeight": 0.6930000000000001,
+      "warning": "SHORT HISTORY · confidence moderat; validasi bertambah seiring histori laporan.",
+      "explanation": "Fallback untuk emiten siklikal/riwayat listing pendek: EPS tervalidasi dinormalisasi secara konservatif lalu dikapitalisasi dengan rentang P/E through-cycle 5x–9x. Harga pasar hanya menjadi sanity guard, bukan anchor.",
       "bands": {
-        "forwardEPS": 0.31387499803828134,
-        "growthUsed": 0.1625,
-        "historicalPE": 83.151548599232
+        "normalizedEPS": 0.5949979385045026,
+        "growthAdjustment": -0.010499999999999999,
+        "peBand": [
+          5.0,
+          7.0,
+          9.0
+        ]
       },
       "included": true,
-      "normalizedWeight": 0.24702058504875407,
+      "normalizedWeight": 0.31322033898305085,
+      "qcStatus": "VALID",
+      "countsForIndependence": true
+    },
+    {
+      "name": "Justified PBV / ROE",
+      "family": "book_profitability",
+      "bear": 5.453141423160482,
+      "base": 6.047965123450075,
+      "bull": 7.257558148140089,
+      "confidence": 0.78,
+      "relevance": 0.65,
+      "rawWeight": 0.507,
+      "warning": null,
+      "explanation": "PBV wajar diturunkan dari ROE, normalized growth dan cost of equity.",
+      "bands": {
+        "justifiedPBV": 0.22181581786099544,
+        "roe": 0.01105,
+        "growth": -0.02,
+        "costOfEquity": 0.119981
+      },
+      "included": true,
+      "normalizedWeight": 0.22915254237288132,
       "qcStatus": "VALID",
       "countsForIndependence": true
     },
     {
       "name": "Earnings Power Value",
       "family": "earnings_power",
-      "bear": 1.7552779080333556,
-      "base": 2.250356292350456,
-      "bull": 2.745434676667556,
+      "bear": 3.9091450725572563,
+      "base": 5.011724451996482,
+      "bull": 6.114303831435708,
       "confidence": 0.72,
       "relevance": 1.0,
       "rawWeight": 0.72,
       "warning": null,
       "explanation": "No-growth earnings power: EPS tervalidasi dikapitalisasi dengan required return. Growth tidak dipakai sebagai pengerek nilai.",
       "bands": {
-        "eps": 0.26999999831250004,
+        "eps": 0.60131171147499,
         "requiredReturn": 0.119981
       },
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "OUTLIER",
-      "countsForIndependence": true,
-      "qcReason": "Ditolak cross-method outlier: deviasi 9.09x dari median metode."
-    },
-    {
-      "name": "EV / EBIT",
-      "family": "enterprise_earnings",
-      "bear": 8.772808298928112,
-      "base": 11.62901630128825,
-      "bull": 14.485224303648387,
-      "confidence": 0.7,
-      "relevance": 1.0,
-      "rawWeight": 0.7,
-      "warning": null,
-      "explanation": "Operating earnings dikapitalisasi pada rentang EV/EBIT sektor lalu dikurangi net debt.",
-      "bands": {
-        "ebit": 5902427806.0,
-        "netDebt": -13070711993.0,
-        "multipleBand": [
-          7,
-          10,
-          13
-        ]
-      },
       "included": true,
-      "normalizedWeight": 0.21668472372697722,
+      "normalizedWeight": 0.32542372881355924,
       "qcStatus": "VALID",
       "countsForIndependence": true
     },
@@ -181,7 +133,7 @@
         ]
       },
       "included": true,
-      "normalizedWeight": 0.06268379507816128,
+      "normalizedWeight": 0.09152542372881356,
       "qcStatus": "VALID",
       "countsForIndependence": false
     }
@@ -189,10 +141,10 @@
   "dcfDiagnostics": null,
   "technical": {
     "ma20": 18.95,
-    "ma50": 21.96,
-    "ma200": 43.57,
+    "ma50": 21.28,
+    "ma200": 43.185,
     "rsi14": 12.5,
-    "return1m": -0.05882352941176472,
+    "return1m": 0.0,
     "return3m": -0.6799999999999999
   },
   "quality": {
@@ -204,63 +156,61 @@
     "totalInputs": 7,
     "guards": [
       "EPS Yahoo tidak konsisten dengan laba/jumlah saham; EPS hasil rekonsiliasi FX digunakan.",
-      "Tidak ada metode core yang lolos QC; ticker tetap diterbitkan agar fallback model dapat dicoba.",
-      "EPS TTM dipulihkan dengan cross-check Yahoo TTM cross-check: 0.2700 per saham.",
-      "Historical P/E 3Y adaptive: median 83.2x, current 59.3x; confidence diturunkan.",
-      "Historical P/E 5Y adaptive: median 83.2x, current 59.3x; confidence diturunkan."
+      "Tidak ada metode core yang lolos QC; ticker tetap diterbitkan agar fallback model dapat dicoba."
     ],
-    "historyYears": 2.647501711156742,
-    "validMethodCount": 6,
+    "historyYears": 2.652977412731006,
+    "validMethodCount": 5,
     "independentFamilies": 3,
     "diagnosticCount": 3,
-    "outlierMethodCount": 1,
-    "reviewFlags": [],
-    "valuationConfidence": 73,
+    "outlierMethodCount": 0,
+    "reviewFlags": [
+      "LARGE_MARKET_GAP"
+    ],
+    "valuationConfidence": 35,
     "familyConsensus": [
       {
-        "family": "earnings",
+        "family": "earnings_midcycle",
         "methods": [
-          "Historical P/E 3Y",
-          "Historical P/E 5Y"
+          "Mid-Cycle Earnings"
         ],
-        "bear": 20.654844542956454,
-        "base": 22.450917981474404,
-        "bull": 24.24699141999236,
+        "bear": 2.974989692522513,
+        "base": 4.164985569531518,
+        "bull": 5.354981446540523,
         "weight": 0.25
       },
       {
-        "family": "forward_earnings",
+        "family": "book_profitability",
         "methods": [
-          "Forward Earnings Power"
+          "Justified PBV / ROE"
         ],
-        "bear": 22.967289095048322,
-        "base": 26.099192153464,
-        "bull": 29.23109521187968,
+        "bear": 5.453141423160482,
+        "base": 6.047965123450075,
+        "bull": 7.257558148140089,
         "weight": 0.25
       },
       {
-        "family": "enterprise_earnings",
+        "family": "earnings_power",
         "methods": [
-          "EV / EBIT"
+          "Earnings Power Value"
         ],
-        "bear": 8.772808298928112,
-        "base": 11.62901630128825,
-        "bull": 14.485224303648387,
+        "bear": 3.9091450725572563,
+        "base": 5.011724451996482,
+        "bull": 6.114303831435708,
         "weight": 0.25
       }
     ],
     "familyConsensusCount": 3,
-    "crossFamilySpreadRatio": 2.2443164131236757,
+    "crossFamilySpreadRatio": 1.4520974976944174,
     "forensicChecks": []
   },
   "raw": {
-    "epsTTM": 0.26999999831250004,
+    "epsTTM": 0.60131171147499,
     "bvps": 27.26570711580241,
     "currentPE": 26.608495551754242,
     "currentPBV": 0.5868177169235,
     "roe": 0.01105,
     "fcf": -58456608768.0,
-    "growthNormalized": 0.31609180367103584,
+    "growthNormalized": -0.03,
     "costOfEquity": 0.119981,
     "terminalGrowth": 0.035,
     "marketCap": 99193241600.0,
@@ -270,32 +220,13 @@
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
-    "epsCandidates": [
-      {
-        "source": "Yahoo trailingEps",
-        "value": 0.27
-      },
-      {
-        "source": "Price / Yahoo trailingPE",
-        "value": 0.26999999662500007
-      },
-      {
-        "source": "WISS reconciled EPS",
-        "value": 0.60131171147499
-      },
-      {
-        "source": "Latest annual NI / shares",
-        "value": 0.60131171147499
-      }
-    ],
-    "epsSource": "Yahoo TTM cross-check",
     "growthNormalizedLegacy": -0.03,
-    "growthNormalizedQuarterly": 0.31609180367103584
+    "growthNormalizedQuarterly": null
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "8d9d13c6a71469fb3affd09a8be0c55054c05f4b",
+  "engineCommit": "45cba55b3690c3f9d1ec5f16d43ae6fea8d490b7",
   "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
@@ -312,46 +243,34 @@
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
       "status": "NOT_APPLICABLE",
-      "reason": "Riwayat EV/EBITDA valid belum cukup.",
+      "reason": "EBITDA tidak tersedia.",
       "inputs": {}
     },
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "NOT_APPLICABLE",
-      "reason": "Riwayat pembayaran dividen belum cukup.",
+      "status": "INVALID",
+      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
       "inputs": {}
     }
   ],
   "quarterlyNormalization": {
-    "status": "READY",
-    "sustainableGrowth": 0.31609180367103584,
-    "confidence": 0.64,
+    "status": "INSUFFICIENT",
+    "sustainableGrowth": null,
+    "confidence": 0.25,
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [
-          {
-            "year": 2026,
-            "quarter": 3,
-            "growth": -0.3646258970603147
-          }
-        ],
-        "normalGrowth": -0.3646258970603147,
+        "observations": [],
+        "normalGrowth": null,
         "outliersRemoved": [],
-        "validGrowthCount": 1
+        "validGrowthCount": 0
       },
       "ebitda": {
-        "observations": [
-          {
-            "year": 2026,
-            "quarter": 3,
-            "growth": 2.2204485896009185
-          }
-        ],
-        "normalGrowth": 1.5,
+        "observations": [],
+        "normalGrowth": null,
         "outliersRemoved": [],
-        "validGrowthCount": 1
+        "validGrowthCount": 0
       },
       "ebit": {
         "observations": [],
@@ -360,16 +279,10 @@
         "validGrowthCount": 0
       },
       "netIncome": {
-        "observations": [
-          {
-            "year": 2026,
-            "quarter": 3,
-            "growth": 0.22681967278505977
-          }
-        ],
-        "normalGrowth": 0.22681967278505977,
+        "observations": [],
+        "normalGrowth": null,
         "outliersRemoved": [],
-        "validGrowthCount": 1
+        "validGrowthCount": 0
       },
       "operatingCashFlow": {
         "observations": [],
@@ -384,15 +297,8 @@
         "validGrowthCount": 0
       }
     },
-    "latestStatementPeriod": {
-      "year": 2026,
-      "quarter": 3,
-      "periodEnd": "2026-09-30"
-    },
-    "latestGrowthObservationPeriod": {
-      "year": 2026,
-      "quarter": 3
-    },
+    "latestStatementPeriod": null,
+    "latestGrowthObservationPeriod": null,
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."
@@ -417,7 +323,7 @@
     "required": false,
     "status": "PASS",
     "reason": null,
-    "baseToPrice": 1.253731800754722,
+    "baseToPrice": 0.31718073218704324,
     "thresholds": {
       "low": 0.25,
       "high": 3.0

@@ -1,14 +1,14 @@
 {
   "ticker": "SURI.JK",
   "name": "PT Maja Agung Latexindo Tbk",
-  "asOf": "2026-12-10T00:22:14.731817+00:00",
+  "asOf": "2026-12-12T02:45:11.436795+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
     "quarter": 3,
     "source": "Yahoo Finance"
   },
-  "price": 59.0,
+  "price": 58.0,
   "companyProfile": {
     "sector": "Kesehatan",
     "valuationProfile": "Kesehatan",
@@ -18,15 +18,15 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 18.085713415147783,
-    "base": 44.21117639260974,
-    "bull": 96.0188241737713,
-    "dispersion": 0.5469729901050195,
-    "agreement": "LOW",
-    "available": true,
-    "indicative": false,
+    "bear": 64.2912891322735,
+    "base": 88.83034521673147,
+    "bull": 133.95736564207022,
+    "dispersion": 0.10607089933078133,
+    "agreement": "LIMITED",
+    "available": false,
+    "indicative": true,
     "referenceOnly": false,
-    "familyConsensus": true
+    "evidenceLevel": "INDICATIVE"
   },
   "methods": [
     {
@@ -41,9 +41,10 @@
       "bands": null,
       "warning": null,
       "explanation": "Estimasi nilai saham dari arus kas masa depan yang didiskontokan.",
-      "included": true,
-      "normalizedWeight": 0.2989273782310533,
-      "qcStatus": "VALID"
+      "included": false,
+      "normalizedWeight": 0,
+      "qcStatus": "VALID",
+      "indicativeWeight": 0.5831903945111492
     },
     {
       "name": "FCF Yield",
@@ -57,26 +58,10 @@
       "bands": null,
       "warning": null,
       "explanation": "Free cash flow per saham dibandingkan required cash yield.",
-      "included": true,
-      "normalizedWeight": 0.21364515561807634,
-      "qcStatus": "VALID"
-    },
-    {
-      "name": "Graham Number",
-      "family": "fundamental",
-      "bear": 40.41120713302282,
-      "base": 50.51400891627852,
-      "bull": 60.61681069953422,
-      "confidence": 0.6,
-      "relevance": 0.2,
-      "rawWeight": 0.12,
-      "bands": null,
-      "warning": "Cross-check konservatif; tidak dihitung sebagai keluarga independen.",
-      "explanation": "Cross-check konservatif berbasis EPS dan BVPS tervalidasi.",
-      "included": true,
-      "normalizedWeight": 0.04220151222085458,
+      "included": false,
+      "normalizedWeight": 0,
       "qcStatus": "VALID",
-      "countsForIndependence": false
+      "indicativeWeight": 0.4168096054888508
     },
     {
       "name": "Justified PBV / ROE",
@@ -95,30 +80,11 @@
         "growth": -0.02,
         "costOfEquity": 0.105
       },
-      "included": true,
-      "normalizedWeight": 0.19201688060488833,
-      "qcStatus": "VALID",
-      "countsForIndependence": true
-    },
-    {
-      "name": "Earnings Power Value",
-      "family": "earnings_power",
-      "bear": 15.674284959794747,
-      "base": 20.09523712794198,
-      "bull": 24.516189296089216,
-      "confidence": 0.72,
-      "relevance": 1.0,
-      "rawWeight": 0.72,
-      "warning": null,
-      "explanation": "No-growth earnings power: EPS tervalidasi dikapitalisasi dengan required return. Growth tidak dipakai sebagai pengerek nilai.",
-      "bands": {
-        "eps": 2.109999898433908,
-        "requiredReturn": 0.105
-      },
-      "included": true,
-      "normalizedWeight": 0.2532090733251275,
-      "qcStatus": "VALID",
-      "countsForIndependence": true
+      "included": false,
+      "normalizedWeight": 0,
+      "qcStatus": "OUTLIER",
+      "countsForIndependence": true,
+      "qcReason": "Ditolak cross-method outlier: deviasi 3.09x dari median metode."
     }
   ],
   "dcfDiagnostics": {
@@ -131,12 +97,12 @@
     "terminalGrowth": 0.035
   },
   "technical": {
-    "ma20": 62.05,
-    "ma50": 68.4,
-    "ma200": 71.14,
-    "rsi14": 33.33333333333333,
-    "return1m": -0.032786885245901676,
-    "return3m": -0.3058823529411765
+    "ma20": 61.45,
+    "ma50": 67.54,
+    "ma200": 70.92,
+    "rsi14": 38.46153846153846,
+    "return1m": -0.09375,
+    "return3m": -0.3176470588235294
   },
   "quality": {
     "cashConversion": null,
@@ -147,17 +113,18 @@
     "totalInputs": 7,
     "guards": [
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
-      "EPS TTM dipulihkan dengan cross-check Yahoo TTM cross-check: 2.1100 per saham."
+      "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
+      "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
+      "FV Indikatif diterbitkan karena >=2 metode valid tersedia tetapi bukti keluarga independen belum cukup untuk Composite FV penuh."
     ],
-    "historyYears": 3.0061601642710474,
-    "validMethodCount": 5,
-    "independentFamilies": 3,
-    "diagnosticCount": 2,
-    "outlierMethodCount": 0,
-    "reviewFlags": [
-      "CROSS_FAMILY_CONFLICT"
-    ],
-    "valuationConfidence": 49,
+    "historyYears": 3.0116358658453115,
+    "validMethodCount": 2,
+    "independentFamilies": 1,
+    "diagnosticCount": 3,
+    "outlierMethodCount": 1,
+    "reviewFlags": [],
+    "valuationConfidence": 46,
+    "indicativeMethodCount": 2,
     "familyConsensus": [
       {
         "family": "cashflow",
@@ -169,84 +136,56 @@
         "base": 87.28984015797391,
         "bull": 114.56897426283456,
         "weight": 0.25
-      },
-      {
-        "family": "book_profitability",
-        "methods": [
-          "Justified PBV / ROE"
-        ],
-        "bear": 20.198761513530652,
-        "base": 25.248451891913312,
-        "bull": 30.298142270295973,
-        "weight": 0.25
-      },
-      {
-        "family": "earnings_power",
-        "methods": [
-          "Earnings Power Value"
-        ],
-        "bear": 15.674284959794747,
-        "base": 20.09523712794198,
-        "bull": 24.516189296089216,
-        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 3,
-    "crossFamilySpreadRatio": 4.343807420744457,
-    "forensicChecks": []
+    "familyConsensusCount": 1
   },
   "raw": {
-    "epsTTM": 2.109999898433908,
+    "epsTTM": null,
     "bvps": 53.74755596882092,
     "currentPE": null,
-    "currentPBV": 1.0977243325115291,
+    "currentPBV": 1.079118835350317,
     "roe": 0.03872,
     "fcf": 54864764928.0,
     "growthNormalized": -0.03,
     "costOfEquity": 0.105,
     "terminalGrowth": 0.035,
-    "marketCap": 373728116736.0,
+    "marketCap": 367393734656.0,
     "shares": 6334375000.0,
     "quoteCurrency": "IDR",
     "financialCurrency": "IDR",
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
-    "epsCandidates": [
-      {
-        "source": "Yahoo trailingEps",
-        "value": 2.11
-      },
-      {
-        "source": "Price / Yahoo trailingPE",
-        "value": 2.109999796867816
-      }
-    ],
-    "epsSource": "Yahoo TTM cross-check",
     "growthNormalizedLegacy": -0.03,
     "growthNormalizedQuarterly": null
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "8d9d13c6a71469fb3affd09a8be0c55054c05f4b",
-  "analysisStatus": "REVIEW",
+  "engineCommit": "45cba55b3690c3f9d1ec5f16d43ae6fea8d490b7",
+  "analysisStatus": "INDIKATIF",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
     {
+      "name": "P/E & Graham",
+      "family": "earnings",
+      "status": "NOT_APPLICABLE",
+      "reason": "EPS tidak tersedia/tervalidasi.",
+      "inputs": {}
+    },
+    {
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
-      "status": "NEGATIVE",
-      "reason": "EBITDA negatif/nol.",
-      "inputs": {
-        "ebitda": -4178086635.0
-      }
+      "status": "NOT_APPLICABLE",
+      "reason": "EBITDA tidak tersedia.",
+      "inputs": {}
     },
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "NOT_APPLICABLE",
-      "reason": "Riwayat pembayaran dividen belum cukup.",
+      "status": "INVALID",
+      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
       "inputs": {}
     }
   ],
@@ -257,16 +196,10 @@
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [
-          {
-            "year": 2026,
-            "quarter": 3,
-            "growth": 0.03862740987687774
-          }
-        ],
-        "normalGrowth": 0.03862740987687774,
+        "observations": [],
+        "normalGrowth": null,
         "outliersRemoved": [],
-        "validGrowthCount": 1
+        "validGrowthCount": 0
       },
       "ebitda": {
         "observations": [],
@@ -293,27 +226,14 @@
         "validGrowthCount": 0
       },
       "freeCashFlow": {
-        "observations": [
-          {
-            "year": 2026,
-            "quarter": 3,
-            "growth": 4.292142037253346
-          }
-        ],
-        "normalGrowth": 1.5,
+        "observations": [],
+        "normalGrowth": null,
         "outliersRemoved": [],
-        "validGrowthCount": 1
+        "validGrowthCount": 0
       }
     },
-    "latestStatementPeriod": {
-      "year": 2026,
-      "quarter": 3,
-      "periodEnd": "2026-09-30"
-    },
-    "latestGrowthObservationPeriod": {
-      "year": 2026,
-      "quarter": 3
-    },
+    "latestStatementPeriod": null,
+    "latestGrowthObservationPeriod": null,
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."
@@ -335,16 +255,10 @@
     "consensus": "One consensus vote per independent family; cross-family disagreement is preserved as uncertainty."
   },
   "valuationReview": {
-    "required": true,
-    "status": "REVIEW",
-    "reason": "CROSS_FAMILY_CONFLICT",
-    "baseToPrice": 0.7493419727560973,
-    "thresholds": {
-      "low": 0.25,
-      "high": 3.0
-    },
-    "familySpreadRatio": 4.343807420744457,
-    "policy": "Conflicting independent valuation families widen the range and reduce confidence; minority families are not discarded."
+    "required": false,
+    "status": "LIMITED_EVIDENCE",
+    "reason": "INSUFFICIENT_INDEPENDENT_FAMILIES",
+    "policy": "Indicative FV is method-derived; market price is not a valuation anchor."
   },
   "engineGeneration": "3.19-sector-waterfall",
   "qcVersion": "3.20-family-consensus-qc"
