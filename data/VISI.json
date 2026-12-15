@@ -1,14 +1,14 @@
 {
   "ticker": "VISI.JK",
   "name": "PT Satu Visi Putra Tbk",
-  "asOf": "2026-12-12T02:42:07.013588+00:00",
+  "asOf": "2026-12-15T06:54:13.376235+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
     "quarter": 3,
     "source": "Yahoo Finance"
   },
-  "price": 482.0,
+  "price": 454.0,
   "companyProfile": {
     "sector": "Perindustrian",
     "valuationProfile": "Perindustrian",
@@ -18,15 +18,15 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 192.19781124132334,
-    "base": 237.61694644674282,
-    "bull": 363.65861487206234,
-    "dispersion": 0.2502815851390348,
-    "agreement": "LIMITED",
-    "available": false,
-    "indicative": true,
+    "bear": 124.04364378036578,
+    "base": 162.33659862499854,
+    "bull": 212.16823232545119,
+    "dispersion": 0.4324877996893074,
+    "agreement": "LOW",
+    "available": true,
+    "indicative": false,
     "referenceOnly": false,
-    "evidenceLevel": "INDICATIVE"
+    "familyConsensus": true
   },
   "methods": [
     {
@@ -41,10 +41,9 @@
       "bands": null,
       "warning": null,
       "explanation": "Estimasi nilai saham dari arus kas masa depan yang didiskontokan.",
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "VALID",
-      "indicativeWeight": 0.5573770491803279
+      "included": true,
+      "normalizedWeight": 0.3344262295081967,
+      "qcStatus": "VALID"
     },
     {
       "name": "FCF Yield",
@@ -58,10 +57,60 @@
       "bands": null,
       "warning": null,
       "explanation": "Free cash flow per saham dibandingkan required cash yield.",
+      "included": true,
+      "normalizedWeight": 0.2655737704918033,
+      "qcStatus": "VALID"
+    },
+    {
+      "name": "EV / EBIT",
+      "family": "enterprise_earnings",
+      "bear": 1.5862456471528021,
+      "base": 8.58377168538063,
+      "bull": 15.581297723608456,
+      "confidence": 0.7,
+      "relevance": 1.0,
+      "rawWeight": 0.7,
+      "warning": null,
+      "explanation": "Operating earnings dikapitalisasi pada rentang EV/EBIT sektor lalu dikurangi net debt.",
+      "bands": {
+        "ebit": 7454054900.0,
+        "netDebt": 62017290181.0,
+        "multipleBand": [
+          9,
+          12,
+          15
+        ]
+      },
       "included": false,
       "normalizedWeight": 0,
+      "qcStatus": "OUTLIER",
+      "countsForIndependence": true,
+      "qcReason": "Ditolak cross-method outlier: deviasi 14.84x dari median metode."
+    },
+    {
+      "name": "EV / Sales",
+      "family": "revenue",
+      "bear": 52.564235185111706,
+      "base": 93.6902738437645,
+      "bull": 145.0978221670805,
+      "confidence": 0.52,
+      "relevance": 0.65,
+      "rawWeight": 0.338,
+      "warning": null,
+      "explanation": "Fallback revenue valuation untuk bisnis dengan laba belum defensible; confidence sengaja dibatasi.",
+      "bands": {
+        "revenue": 328568713042.0,
+        "netDebt": 62017290181.0,
+        "multipleBand": [
+          0.7,
+          1.1,
+          1.6
+        ]
+      },
+      "included": true,
+      "normalizedWeight": 0.4000000000000001,
       "qcStatus": "VALID",
-      "indicativeWeight": 0.4426229508196722
+      "countsForIndependence": true
     }
   ],
   "dcfDiagnostics": {
@@ -74,12 +123,12 @@
     "terminalGrowth": 0.035
   },
   "technical": {
-    "ma20": 542.85,
-    "ma50": 677.34,
-    "ma200": 819.96,
-    "rsi14": 43.30985915492958,
-    "return1m": -0.09056603773584904,
-    "return3m": -0.5342995169082125
+    "ma20": 531.8,
+    "ma50": 653.52,
+    "ma200": 815.98,
+    "rsi14": 37.6865671641791,
+    "return1m": -0.19646017699115048,
+    "return3m": -0.5570731707317074
   },
   "quality": {
     "cashConversion": null,
@@ -90,19 +139,17 @@
     "totalInputs": 7,
     "guards": [
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
-      "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
-      "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten.",
-      "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
-      "FV Indikatif diterbitkan karena >=2 metode valid tersedia tetapi bukti keluarga independen belum cukup untuk Composite FV penuh."
+      "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten."
     ],
-    "historyYears": 2.7871321013004793,
-    "validMethodCount": 2,
-    "independentFamilies": 1,
+    "historyYears": 2.7980835044490076,
+    "validMethodCount": 3,
+    "independentFamilies": 2,
     "diagnosticCount": 3,
-    "outlierMethodCount": 0,
-    "reviewFlags": [],
-    "valuationConfidence": 46,
-    "indicativeMethodCount": 2,
+    "outlierMethodCount": 1,
+    "reviewFlags": [
+      "LARGE_MARKET_GAP"
+    ],
+    "valuationConfidence": 35,
     "familyConsensus": [
       {
         "family": "cashflow",
@@ -114,21 +161,33 @@
         "base": 230.9829234062326,
         "bull": 279.2386424838219,
         "weight": 0.25
+      },
+      {
+        "family": "revenue",
+        "methods": [
+          "EV / Sales"
+        ],
+        "bear": 52.564235185111706,
+        "base": 93.6902738437645,
+        "bull": 145.0978221670805,
+        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 1
+    "familyConsensusCount": 2,
+    "crossFamilySpreadRatio": 2.465388496904319,
+    "forensicChecks": []
   },
   "raw": {
     "epsTTM": null,
     "bvps": 57.099839846640094,
     "currentPE": null,
-    "currentPBV": 8.441354674453823,
+    "currentPBV": 7.950985523240737,
     "roe": -0.04346,
     "fcf": 99613884416.0,
     "growthNormalized": 0.18,
     "costOfEquity": 0.22,
     "terminalGrowth": 0.035,
-    "marketCap": 1540339138560.0,
+    "marketCap": 1450858774528.0,
     "shares": 3195724400.0,
     "quoteCurrency": "IDR",
     "financialCurrency": "IDR",
@@ -142,8 +201,8 @@
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "45cba55b3690c3f9d1ec5f16d43ae6fea8d490b7",
-  "analysisStatus": "INDIKATIF",
+  "engineCommit": "5c9835fa18440c96bf4ee77b44f69cc2ae485ca7",
+  "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
     {
@@ -235,9 +294,13 @@
   },
   "valuationReview": {
     "required": false,
-    "status": "LIMITED_EVIDENCE",
-    "reason": "INSUFFICIENT_INDEPENDENT_FAMILIES",
-    "policy": "Indicative FV is method-derived; market price is not a valuation anchor."
+    "status": "PASS",
+    "reason": null,
+    "baseToPrice": 0.3575696004955915,
+    "thresholds": {
+      "low": 0.25,
+      "high": 3.0
+    }
   },
   "engineGeneration": "3.19-sector-waterfall",
   "qcVersion": "3.20-family-consensus-qc"

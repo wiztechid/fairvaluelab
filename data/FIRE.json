@@ -1,7 +1,7 @@
 {
   "ticker": "FIRE.JK",
   "name": "PT Alfa Energi Investama Tbk",
-  "asOf": "2026-12-12T02:39:52.315315+00:00",
+  "asOf": "2026-12-15T06:52:31.905453+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,15 +18,15 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 55.80522792015505,
-    "base": 79.37110010118242,
-    "bull": 128.7948324059727,
-    "dispersion": 0.7832634137763816,
-    "agreement": "LIMITED",
-    "available": false,
-    "indicative": true,
+    "bear": 79.64572100761612,
+    "base": 112.86664945352673,
+    "bull": 146.08757789943735,
+    "dispersion": 0.10408335176004754,
+    "agreement": "HIGH",
+    "available": true,
+    "indicative": false,
     "referenceOnly": false,
-    "evidenceLevel": "INDICATIVE"
+    "familyConsensus": true
   },
   "methods": [
     {
@@ -46,14 +46,13 @@
         "minus1": 69.29786684210531,
         "base": 99.046349624039,
         "plus1": 128.7948324059727,
-        "coverageYears": 4.993839835728953
+        "coverageYears": 4.996577686516085
       },
       "warning": null,
       "explanation": "BVPS tervalidasi dikalikan median P/BV historis 5 tahun.",
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "VALID",
-      "indicativeWeight": 0.7738693467336685
+      "included": true,
+      "normalizedWeight": 0.2544403139198679,
+      "qcStatus": "VALID"
     },
     {
       "name": "Graham Number",
@@ -69,9 +68,9 @@
       "explanation": "Cross-check konservatif berbasis EPS dan BVPS tervalidasi.",
       "included": false,
       "normalizedWeight": 0,
-      "qcStatus": "VALID",
+      "qcStatus": "OUTLIER",
       "countsForIndependence": false,
-      "indicativeWeight": 0.22613065326633164
+      "qcReason": "Ditolak cross-method outlier: deviasi 8.23x dari median metode."
     },
     {
       "name": "Earnings Power Value",
@@ -92,7 +91,32 @@
       "normalizedWeight": 0,
       "qcStatus": "OUTLIER",
       "countsForIndependence": true,
-      "qcReason": "Ditolak cross-method outlier: deviasi 91.50x dari median metode."
+      "qcReason": "Ditolak cross-method outlier: deviasi 262.45x dari median metode."
+    },
+    {
+      "name": "EV / EBIT",
+      "family": "enterprise_earnings",
+      "bear": 89.99357517312691,
+      "base": 126.68694928301447,
+      "bull": 163.38032339290203,
+      "confidence": 0.7,
+      "relevance": 1.0,
+      "rawWeight": 0.7,
+      "warning": null,
+      "explanation": "Operating earnings dikapitalisasi pada rentang EV/EBIT sektor lalu dikurangi net debt.",
+      "bands": {
+        "ebit": 18045351025.0,
+        "netDebt": -6455749982.0,
+        "multipleBand": [
+          7,
+          10,
+          13
+        ]
+      },
+      "included": true,
+      "normalizedWeight": 0.5782734407269723,
+      "qcStatus": "VALID",
+      "countsForIndependence": true
     },
     {
       "name": "Adjusted Asset Floor",
@@ -113,21 +137,20 @@
           0.95
         ]
       },
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "OUTLIER",
-      "countsForIndependence": false,
-      "qcReason": "Ditolak cross-method outlier: deviasi 3.53x dari median metode."
+      "included": true,
+      "normalizedWeight": 0.16728624535315986,
+      "qcStatus": "VALID",
+      "countsForIndependence": false
     }
   ],
   "dcfDiagnostics": null,
   "technical": {
-    "ma20": 83.75,
-    "ma50": 87.44,
-    "ma200": 115.88,
+    "ma20": 83.65,
+    "ma50": 86.94,
+    "ma200": 115.455,
     "rsi14": 0.0,
-    "return1m": 0.0,
-    "return3m": -0.319672131147541
+    "return1m": -0.02352941176470591,
+    "return3m": -0.3252032520325203
   },
   "quality": {
     "cashConversion": -10.533286799532481,
@@ -138,19 +161,15 @@
     "totalInputs": 7,
     "guards": [
       "EPS Yahoo tidak konsisten dengan laba/jumlah saham; EPS hasil rekonsiliasi FX digunakan.",
-      "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
-      "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
-      "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
-      "FV Indikatif diterbitkan karena >=2 metode valid tersedia tetapi bukti keluarga independen belum cukup untuk Composite FV penuh."
+      "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan."
     ],
-    "historyYears": 4.993839835728953,
-    "validMethodCount": 2,
-    "independentFamilies": 1,
+    "historyYears": 4.996577686516085,
+    "validMethodCount": 3,
+    "independentFamilies": 2,
     "diagnosticCount": 3,
     "outlierMethodCount": 2,
     "reviewFlags": [],
-    "valuationConfidence": 46,
-    "indicativeMethodCount": 2,
+    "valuationConfidence": 67,
     "familyConsensus": [
       {
         "family": "book",
@@ -161,9 +180,21 @@
         "base": 99.046349624039,
         "bull": 128.7948324059727,
         "weight": 0.25
+      },
+      {
+        "family": "enterprise_earnings",
+        "methods": [
+          "EV / EBIT"
+        ],
+        "bear": 89.99357517312691,
+        "base": 126.68694928301447,
+        "bull": 163.38032339290203,
+        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 1
+    "familyConsensusCount": 2,
+    "crossFamilySpreadRatio": 1.2790673231663146,
+    "forensicChecks": []
   },
   "raw": {
     "epsTTM": 0.039626579293938036,
@@ -188,8 +219,8 @@
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "45cba55b3690c3f9d1ec5f16d43ae6fea8d490b7",
-  "analysisStatus": "INDIKATIF",
+  "engineCommit": "5c9835fa18440c96bf4ee77b44f69cc2ae485ca7",
+  "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
     {
@@ -298,9 +329,13 @@
   },
   "valuationReview": {
     "required": false,
-    "status": "LIMITED_EVIDENCE",
-    "reason": "INSUFFICIENT_INDEPENDENT_FAMILIES",
-    "policy": "Indicative FV is method-derived; market price is not a valuation anchor."
+    "status": "PASS",
+    "reason": null,
+    "baseToPrice": 1.3598391500424907,
+    "thresholds": {
+      "low": 0.25,
+      "high": 3.0
+    }
   },
   "engineGeneration": "3.19-sector-waterfall",
   "qcVersion": "3.20-family-consensus-qc"

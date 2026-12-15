@@ -1,7 +1,7 @@
 {
   "ticker": "PRAY.JK",
   "name": "PT Famon Awal Bros Sedaya Tbk",
-  "asOf": "2026-12-12T02:45:03.119298+00:00",
+  "asOf": "2026-12-15T06:56:30.617300+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,11 +18,11 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 559.006976918943,
-    "base": 622.0166169166134,
-    "bull": 685.026256914284,
-    "dispersion": 0.056188531953098586,
-    "agreement": "HIGH",
+    "bear": 113.5714304231367,
+    "base": 400.4114203639802,
+    "bull": 722.0328929668806,
+    "dispersion": 0.5077231420691979,
+    "agreement": "LOW",
     "available": true,
     "indicative": false,
     "referenceOnly": false,
@@ -42,7 +42,7 @@
         "mean": 43.31070792978659,
         "sd": 3.4648566343829272,
         "current": 52.07547084905659,
-        "sampleCount": 433,
+        "sampleCount": 429,
         "adaptive": true,
         "hardCap": null,
         "epsSource": "Yahoo TTM cross-check"
@@ -50,7 +50,7 @@
       "warning": null,
       "explanation": "EPS TTM tervalidasi (Yahoo TTM cross-check) × median P/E historis 3 tahun. Outlier dinilai relatif terhadap histori emiten.",
       "included": true,
-      "normalizedWeight": 0.30000000000000004,
+      "normalizedWeight": 0.21211407023332549,
       "qcStatus": "VALID"
     },
     {
@@ -74,7 +74,7 @@
       "warning": null,
       "explanation": "EPS TTM tervalidasi (Yahoo TTM cross-check) × median P/E historis 5 tahun. Outlier dinilai relatif terhadap histori emiten.",
       "included": true,
-      "normalizedWeight": 0.30000000000000004,
+      "normalizedWeight": 0.21211407023332549,
       "qcStatus": "VALID"
     },
     {
@@ -89,11 +89,10 @@
       "bands": null,
       "warning": "Cross-check konservatif; tidak dihitung sebagai keluarga independen.",
       "explanation": "Cross-check konservatif berbasis EPS dan BVPS tervalidasi.",
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "OUTLIER",
-      "countsForIndependence": false,
-      "qcReason": "Ditolak cross-method outlier: deviasi 2.18x dari median metode."
+      "included": true,
+      "normalizedWeight": 0.028281876031110063,
+      "qcStatus": "VALID",
+      "countsForIndependence": false
     },
     {
       "name": "Forward Earnings Power",
@@ -112,7 +111,7 @@
         "historicalPE": 44.35016492010146
       },
       "included": true,
-      "normalizedWeight": 0.39999999999999997,
+      "normalizedWeight": 0.21282111713410323,
       "qcStatus": "VALID",
       "countsForIndependence": true
     },
@@ -131,21 +130,45 @@
         "eps": 13.250000216032616,
         "requiredReturn": 0.105
       },
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "OUTLIER",
-      "countsForIndependence": true,
-      "qcReason": "Ditolak cross-method outlier: deviasi 4.55x dari median metode."
+      "included": true,
+      "normalizedWeight": 0.1696912561866604,
+      "qcStatus": "VALID",
+      "countsForIndependence": true
+    },
+    {
+      "name": "EV / EBIT",
+      "family": "enterprise_earnings",
+      "bear": 152.14347373100102,
+      "base": 231.42196937476416,
+      "bull": 310.7004650185273,
+      "confidence": 0.7,
+      "relevance": 1.0,
+      "rawWeight": 0.7,
+      "warning": null,
+      "explanation": "Operating earnings dikapitalisasi pada rentang EV/EBIT sektor lalu dikurangi net debt.",
+      "bands": {
+        "ebit": 368894000000.0,
+        "netDebt": 1196211000000.0,
+        "multipleBand": [
+          9,
+          12,
+          15
+        ]
+      },
+      "included": true,
+      "normalizedWeight": 0.1649776101814754,
+      "qcStatus": "VALID",
+      "countsForIndependence": true
     }
   ],
   "dcfDiagnostics": null,
   "technical": {
-    "ma20": 714.5,
-    "ma50": 715.9,
-    "ma200": 727.225,
-    "rsi14": 37.93103448275862,
-    "return1m": 0.014705882352941124,
-    "return3m": -0.0738255033557047
+    "ma20": 711.75,
+    "ma50": 712.4,
+    "ma200": 726.275,
+    "rsi14": 53.846153846153854,
+    "return1m": -0.04166666666666663,
+    "return3m": -0.06756756756756754
   },
   "quality": {
     "cashConversion": -0.9948280209622188,
@@ -155,13 +178,15 @@
     "availableInputs": 7,
     "totalInputs": 7,
     "guards": [],
-    "historyYears": 4.090349075975359,
-    "validMethodCount": 3,
-    "independentFamilies": 2,
+    "historyYears": 4.101300479123887,
+    "validMethodCount": 6,
+    "independentFamilies": 4,
     "diagnosticCount": 3,
-    "outlierMethodCount": 2,
-    "reviewFlags": [],
-    "valuationConfidence": 67,
+    "outlierMethodCount": 0,
+    "reviewFlags": [
+      "CROSS_FAMILY_CONFLICT"
+    ],
+    "valuationConfidence": 49,
     "familyConsensus": [
       {
         "family": "earnings",
@@ -183,10 +208,30 @@
         "base": 656.3935390608004,
         "bull": 735.1607637480964,
         "weight": 0.25
+      },
+      {
+        "family": "earnings_power",
+        "methods": [
+          "Earnings Power Value"
+        ],
+        "bear": 98.42857303338515,
+        "base": 126.19047824792968,
+        "bull": 153.9523834624742,
+        "weight": 0.25
+      },
+      {
+        "family": "enterprise_earnings",
+        "methods": [
+          "EV / EBIT"
+        ],
+        "bear": 152.14347373100102,
+        "base": 231.42196937476416,
+        "bull": 310.7004650185273,
+        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 2,
-    "crossFamilySpreadRatio": 1.117,
+    "familyConsensusCount": 4,
+    "crossFamilySpreadRatio": 5.2016090926541,
     "forensicChecks": []
   },
   "raw": {
@@ -231,8 +276,8 @@
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "45cba55b3690c3f9d1ec5f16d43ae6fea8d490b7",
-  "analysisStatus": "SIAP",
+  "engineCommit": "5c9835fa18440c96bf4ee77b44f69cc2ae485ca7",
+  "analysisStatus": "REVIEW",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
     {
@@ -325,14 +370,16 @@
     "consensus": "One consensus vote per independent family; cross-family disagreement is preserved as uncertainty."
   },
   "valuationReview": {
-    "required": false,
-    "status": "PASS",
-    "reason": null,
-    "baseToPrice": 0.9014733578501644,
+    "required": true,
+    "status": "REVIEW",
+    "reason": "CROSS_FAMILY_CONFLICT",
+    "baseToPrice": 0.580306406324609,
     "thresholds": {
       "low": 0.25,
       "high": 3.0
-    }
+    },
+    "familySpreadRatio": 5.2016090926541,
+    "policy": "Conflicting independent valuation families widen the range and reduce confidence; minority families are not discarded."
   },
   "engineGeneration": "3.19-sector-waterfall",
   "qcVersion": "3.20-family-consensus-qc"
