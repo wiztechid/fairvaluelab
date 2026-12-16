@@ -1,7 +1,7 @@
 {
   "ticker": "PTPW.JK",
   "name": "PT Pratama Widya Tbk",
-  "asOf": "2026-12-16T04:33:37.010719+00:00",
+  "asOf": "2026-12-16T19:41:05.775590+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,11 +18,11 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 682.2068618199485,
-    "base": 925.9436362087387,
-    "bull": 1154.9044552890741,
-    "dispersion": 0.16645225548955825,
-    "agreement": "HIGH",
+    "bear": 641.3285798023975,
+    "base": 856.4290975439864,
+    "bull": 1061.678978413272,
+    "dispersion": 0.18493412231168968,
+    "agreement": "MEDIUM",
     "available": true,
     "indicative": false,
     "referenceOnly": false,
@@ -42,7 +42,7 @@
       "warning": "Porsi nilai jangka panjang tinggi",
       "explanation": "Estimasi nilai saham dari arus kas masa depan yang didiskontokan.",
       "included": true,
-      "normalizedWeight": 0.35820895522388063,
+      "normalizedWeight": 0.3287247413709755,
       "qcStatus": "VALID"
     },
     {
@@ -58,7 +58,7 @@
       "warning": null,
       "explanation": "Free cash flow per saham dibandingkan required cash yield.",
       "included": true,
-      "normalizedWeight": 0.24179104477611943,
+      "normalizedWeight": 0.2218892004254085,
       "qcStatus": "VALID"
     },
     {
@@ -77,8 +77,28 @@
       "warning": null,
       "explanation": "Dividend per saham terbaru terhadap median dividend yield historis 5 tahun.",
       "included": true,
-      "normalizedWeight": 0.39999999999999997,
+      "normalizedWeight": 0.1709368655129073,
       "qcStatus": "VALID"
+    },
+    {
+      "name": "Earnings Power Value",
+      "family": "earnings_power",
+      "bear": 559.5720157672957,
+      "base": 717.4000202144817,
+      "bull": 875.2280246616677,
+      "confidence": 0.72,
+      "relevance": 1.0,
+      "rawWeight": 0.72,
+      "warning": null,
+      "explanation": "No-growth earnings power: EPS tervalidasi dikapitalisasi dengan required return. Growth tidak dipakai sebagai pengerek nilai.",
+      "bands": {
+        "eps": 75.32700212252058,
+        "requiredReturn": 0.105
+      },
+      "included": true,
+      "normalizedWeight": 0.27844919269070867,
+      "qcStatus": "VALID",
+      "countsForIndependence": true
     }
   ],
   "dcfDiagnostics": {
@@ -91,11 +111,11 @@
     "terminalGrowth": 0.035
   },
   "technical": {
-    "ma20": 1055.5,
-    "ma50": 1053.0,
-    "ma200": 1063.95,
-    "rsi14": 87.5,
-    "return1m": 0.06372549019607843,
+    "ma20": 1052.25,
+    "ma50": 1053.7,
+    "ma200": 1063.425,
+    "rsi14": 82.3529411764706,
+    "return1m": 0.05853658536585371,
     "return3m": -0.07264957264957261
   },
   "quality": {
@@ -107,15 +127,16 @@
     "totalInputs": 7,
     "guards": [
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
-      "P/BV tidak lolos sanity check atau BVPS tidak tervalidasi; Historical PBV dinonaktifkan."
+      "P/BV tidak lolos sanity check atau BVPS tidak tervalidasi; Historical PBV dinonaktifkan.",
+      "EPS TTM dipulihkan dengan cross-check Yahoo TTM cross-check: 75.3270 per saham."
     ],
     "historyYears": 4.999315537303217,
-    "validMethodCount": 3,
-    "independentFamilies": 2,
-    "diagnosticCount": 3,
+    "validMethodCount": 4,
+    "independentFamilies": 3,
+    "diagnosticCount": 2,
     "outlierMethodCount": 0,
     "reviewFlags": [],
-    "valuationConfidence": 67,
+    "valuationConfidence": 65,
     "familyConsensus": [
       {
         "family": "cashflow",
@@ -137,14 +158,24 @@
         "base": 920.0,
         "bull": 1097.2936740678676,
         "weight": 0.25
+      },
+      {
+        "family": "earnings_power",
+        "methods": [
+          "Earnings Power Value"
+        ],
+        "bear": 559.5720157672957,
+        "base": 717.4000202144817,
+        "bull": 875.2280246616677,
+        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 2,
-    "crossFamilySpreadRatio": 1.0129209482798667,
+    "familyConsensusCount": 3,
+    "crossFamilySpreadRatio": 1.2989785979360164,
     "forensicChecks": []
   },
   "raw": {
-    "epsTTM": null,
+    "epsTTM": 75.32700212252058,
     "bvps": null,
     "currentPE": null,
     "currentPBV": null,
@@ -160,23 +191,27 @@
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
+    "epsCandidates": [
+      {
+        "source": "Yahoo trailingEps",
+        "value": 75.327
+      },
+      {
+        "source": "Price / Yahoo trailingPE",
+        "value": 75.32700424504118
+      }
+    ],
+    "epsSource": "Yahoo TTM cross-check",
     "growthNormalizedLegacy": 0.05386775,
     "growthNormalizedQuarterly": null
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "ae843b7296c0eaf4b462667d0e4bbe3bd2e967b5",
+  "engineCommit": "a9ecb0afa63aeb0649e5b8ea600e48de83eedce0",
   "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
-    {
-      "name": "P/E & Graham",
-      "family": "earnings",
-      "status": "NOT_APPLICABLE",
-      "reason": "EPS tidak tersedia/tervalidasi.",
-      "inputs": {}
-    },
     {
       "name": "PBV & Graham",
       "family": "book",
@@ -261,7 +296,7 @@
     "required": false,
     "status": "PASS",
     "reason": null,
-    "baseToPrice": 0.8534042730034458,
+    "baseToPrice": 0.7893355737732594,
     "thresholds": {
       "low": 0.25,
       "high": 3.0
