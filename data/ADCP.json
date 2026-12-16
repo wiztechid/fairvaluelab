@@ -1,7 +1,7 @@
 {
   "ticker": "ADCP.JK",
   "name": "PT Adhi Commuter Properti Tbk",
-  "asOf": "2026-12-15T06:56:39.659088+00:00",
+  "asOf": "2026-12-16T04:32:16.087906+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -80,7 +80,7 @@
         "minus1": 7.026639307534589,
         "base": 10.85208043482388,
         "plus1": 14.677521562113174,
-        "coverageYears": 4.804928131416838
+        "coverageYears": 4.80766598220397
       },
       "warning": null,
       "explanation": "BVPS tervalidasi dikalikan median P/BV historis 5 tahun.",
@@ -127,7 +127,7 @@
   "technical": {
     "ma20": 50.0,
     "ma50": 50.0,
-    "ma200": 50.47,
+    "ma200": 50.44,
     "rsi14": null,
     "return1m": 0.0,
     "return3m": 0.0
@@ -142,10 +142,11 @@
     "guards": [
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
       "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
+      "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten.",
       "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
       "FV Indikatif diterbitkan karena >=2 metode valid tersedia tetapi bukti keluarga independen belum cukup untuk Composite FV penuh."
     ],
-    "historyYears": 4.804928131416838,
+    "historyYears": 4.80766598220397,
     "validMethodCount": 2,
     "independentFamilies": 1,
     "diagnosticCount": 3,
@@ -184,13 +185,14 @@
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
+    "epsCandidates": [],
     "growthNormalizedLegacy": -0.03,
     "growthNormalizedQuarterly": null
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "5c9835fa18440c96bf4ee77b44f69cc2ae485ca7",
+  "engineCommit": "ae843b7296c0eaf4b462667d0e4bbe3bd2e967b5",
   "analysisStatus": "INDIKATIF",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
@@ -204,15 +206,17 @@
     {
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
+      "status": "NEGATIVE",
+      "reason": "EBITDA negatif/nol.",
+      "inputs": {
+        "ebitda": -173796271797.0
+      }
     },
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "status": "NOT_APPLICABLE",
+      "reason": "Riwayat pembayaran dividen belum cukup.",
       "inputs": {}
     },
     {
@@ -274,7 +278,11 @@
         "validGrowthCount": 0
       }
     },
-    "latestStatementPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2025,
+      "quarter": 4,
+      "periodEnd": "2025-12-31"
+    },
     "latestGrowthObservationPeriod": null,
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",

@@ -1,14 +1,14 @@
 {
   "ticker": "SOTS.JK",
   "name": "PT Satria Mega Kencana Tbk",
-  "asOf": "2026-12-15T06:56:09.017318+00:00",
+  "asOf": "2026-12-16T04:31:45.926038+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
     "quarter": 3,
     "source": "Yahoo Finance"
   },
-  "price": 555.0,
+  "price": 585.0,
   "companyProfile": {
     "sector": "Barang Konsumen Non-Primer",
     "valuationProfile": "Barang Konsumen Non-Primer",
@@ -42,8 +42,8 @@
       "bands": {
         "mean": 1.3831314141886493,
         "sd": 0.3048325445454757,
-        "current": 3.272083474790837,
-        "z": 6.196687638515543,
+        "current": 3.448952851806558,
+        "z": 6.77690579494449,
         "minus1": 182.89749551399106,
         "base": 234.60218566819125,
         "plus1": 286.3068758223915,
@@ -58,12 +58,12 @@
   ],
   "dcfDiagnostics": null,
   "technical": {
-    "ma20": 634.5,
-    "ma50": 617.12,
-    "ma200": 755.875,
-    "rsi14": 28.57142857142857,
-    "return1m": -0.15267175572519087,
-    "return3m": -0.05932203389830504
+    "ma20": 632.25,
+    "ma50": 616.42,
+    "ma200": 749.425,
+    "rsi14": 35.84905660377359,
+    "return1m": -0.0859375,
+    "return3m": -0.008474576271186418
   },
   "quality": {
     "cashConversion": null,
@@ -75,6 +75,7 @@
     "guards": [
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
       "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
+      "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten.",
       "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
       "Referensi Nilai dari satu metode valid (Historical PBV 5Y); belum cukup bukti untuk FV gabungan."
     ],
@@ -103,26 +104,27 @@
     "epsTTM": null,
     "bvps": 169.61669965815207,
     "currentPE": null,
-    "currentPBV": 3.272083474790837,
+    "currentPBV": 3.448952851806558,
     "roe": -0.05628,
     "fcf": -3137209344.0,
-    "growthNormalized": 0.021709000000000003,
+    "growthNormalized": -0.032044674912743314,
     "costOfEquity": 0.22,
     "terminalGrowth": 0.035,
-    "marketCap": 555002232832.0,
+    "marketCap": 585002319872.0,
     "shares": 1000003979.0,
     "quoteCurrency": "IDR",
     "financialCurrency": "IDR",
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
+    "epsCandidates": [],
     "growthNormalizedLegacy": 0.021709000000000003,
-    "growthNormalizedQuarterly": null
+    "growthNormalizedQuarterly": -0.032044674912743314
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "5c9835fa18440c96bf4ee77b44f69cc2ae485ca7",
+  "engineCommit": "ae843b7296c0eaf4b462667d0e4bbe3bd2e967b5",
   "analysisStatus": "REFERENSI",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
@@ -145,15 +147,17 @@
     {
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
+      "status": "NEGATIVE",
+      "reason": "EBITDA negatif/nol.",
+      "inputs": {
+        "ebitda": -3677323114.0
+      }
     },
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "status": "NOT_APPLICABLE",
+      "reason": "Riwayat pembayaran dividen belum cukup.",
       "inputs": {}
     },
     {
@@ -173,16 +177,22 @@
     }
   ],
   "quarterlyNormalization": {
-    "status": "INSUFFICIENT",
-    "sustainableGrowth": null,
-    "confidence": 0.25,
+    "status": "READY",
+    "sustainableGrowth": -0.032044674912743314,
+    "confidence": 0.64,
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 0.04406692379808308
+          }
+        ],
+        "normalGrowth": 0.04406692379808308,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebitda": {
         "observations": [],
@@ -191,16 +201,28 @@
         "validGrowthCount": 0
       },
       "ebit": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.13065533785493122
+          }
+        ],
+        "normalGrowth": -0.13065533785493122,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "netIncome": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.1481210710116031
+          }
+        ],
+        "normalGrowth": -0.1481210710116031,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "operatingCashFlow": {
         "observations": [],
@@ -209,14 +231,27 @@
         "validGrowthCount": 0
       },
       "freeCashFlow": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 0.24007291467300962
+          }
+        ],
+        "normalGrowth": 0.24007291467300962,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       }
     },
-    "latestStatementPeriod": null,
-    "latestGrowthObservationPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2026,
+      "quarter": 3,
+      "periodEnd": "2026-09-30"
+    },
+    "latestGrowthObservationPeriod": {
+      "year": 2026,
+      "quarter": 3
+    },
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."

@@ -1,14 +1,14 @@
 {
   "ticker": "TNCA.JK",
   "name": "PT Trimuda Nuansa Citra Tbk",
-  "asOf": "2026-12-15T06:58:20.027171+00:00",
+  "asOf": "2026-12-16T04:34:00.462364+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
     "quarter": 3,
     "source": "Yahoo Finance"
   },
-  "price": 148.0,
+  "price": 141.0,
   "companyProfile": {
     "sector": "Transportasi & Logistik",
     "valuationProfile": "Transportasi & Logistik",
@@ -18,15 +18,15 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 62.177587475498896,
-    "base": 86.11434572118756,
-    "bull": 132.4304374057598,
-    "dispersion": 0.128600673444935,
-    "agreement": "LIMITED",
-    "available": false,
-    "indicative": true,
+    "bear": 20.96552057430424,
+    "base": 54.20869880434765,
+    "bull": 93.63461222319297,
+    "dispersion": 0.4725447398457114,
+    "agreement": "LOW",
+    "available": true,
+    "indicative": false,
     "referenceOnly": false,
-    "evidenceLevel": "INDICATIVE"
+    "familyConsensus": true
   },
   "methods": [
     {
@@ -41,10 +41,9 @@
       "bands": null,
       "warning": null,
       "explanation": "Estimasi nilai saham dari arus kas masa depan yang didiskontokan.",
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "VALID",
-      "indicativeWeight": 0.545308740978348
+      "included": true,
+      "normalizedWeight": 0.3271852445870088,
+      "qcStatus": "VALID"
     },
     {
       "name": "FCF Yield",
@@ -58,10 +57,29 @@
       "bands": null,
       "warning": null,
       "explanation": "Free cash flow per saham dibandingkan required cash yield.",
-      "included": false,
-      "normalizedWeight": 0,
+      "included": true,
+      "normalizedWeight": 0.27281475541299116,
+      "qcStatus": "VALID"
+    },
+    {
+      "name": "Earnings Power Value",
+      "family": "earnings_power",
+      "bear": 18.170117831063674,
+      "base": 23.295022860338044,
+      "bull": 28.419927889612413,
+      "confidence": 0.72,
+      "relevance": 1.0,
+      "rawWeight": 0.72,
+      "warning": null,
+      "explanation": "No-growth earnings power: EPS tervalidasi dikapitalisasi dengan required return. Growth tidak dipakai sebagai pengerek nilai.",
+      "bands": {
+        "eps": 3.210999928082712,
+        "requiredReturn": 0.1378406
+      },
+      "included": true,
+      "normalizedWeight": 0.40000000000000013,
       "qcStatus": "VALID",
-      "indicativeWeight": 0.45469125902165203
+      "countsForIndependence": true
     }
   ],
   "dcfDiagnostics": {
@@ -74,12 +92,12 @@
     "terminalGrowth": 0.035
   },
   "technical": {
-    "ma20": 149.95,
-    "ma50": 146.84,
-    "ma200": 163.58,
-    "rsi14": 63.829787234042556,
-    "return1m": 0.09629629629629632,
-    "return3m": -0.1912568306010929
+    "ma20": 149.55,
+    "ma50": 146.08,
+    "ma200": 163.225,
+    "rsi14": 38.46153846153846,
+    "return1m": 0.0,
+    "return3m": -0.22099447513812154
   },
   "quality": {
     "cashConversion": null,
@@ -91,18 +109,18 @@
     "guards": [
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
       "P/BV tidak lolos sanity check atau BVPS tidak tervalidasi; Historical PBV dinonaktifkan.",
-      "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
-      "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
-      "FV Indikatif diterbitkan karena >=2 metode valid tersedia tetapi bukti keluarga independen belum cukup untuk Composite FV penuh."
+      "EPS TTM dipulihkan dengan cross-check Yahoo TTM cross-check: 3.2110 per saham."
     ],
     "historyYears": 4.999315537303217,
-    "validMethodCount": 2,
-    "independentFamilies": 1,
-    "diagnosticCount": 4,
+    "validMethodCount": 3,
+    "independentFamilies": 2,
+    "diagnosticCount": 3,
     "outlierMethodCount": 0,
-    "reviewFlags": [],
-    "valuationConfidence": 42,
-    "indicativeMethodCount": 2,
+    "reviewFlags": [
+      "LARGE_MARKET_GAP",
+      "CROSS_FAMILY_CONFLICT"
+    ],
+    "valuationConfidence": 15,
     "familyConsensus": [
       {
         "family": "cashflow",
@@ -114,12 +132,24 @@
         "base": 85.12237474835725,
         "bull": 109.91662244958852,
         "weight": 0.25
+      },
+      {
+        "family": "earnings_power",
+        "methods": [
+          "Earnings Power Value"
+        ],
+        "bear": 18.170117831063674,
+        "base": 23.295022860338044,
+        "bull": 28.419927889612413,
+        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 1
+    "familyConsensusCount": 2,
+    "crossFamilySpreadRatio": 3.654101361423691,
+    "forensicChecks": []
   },
   "raw": {
-    "epsTTM": null,
+    "epsTTM": 3.210999928082712,
     "bvps": null,
     "currentPE": null,
     "currentPBV": null,
@@ -128,30 +158,34 @@
     "growthNormalized": 0.0284235,
     "costOfEquity": 0.1378406,
     "terminalGrowth": 0.035,
-    "marketCap": 62402719744.0,
+    "marketCap": 59451240448.0,
     "shares": 421640000.0,
     "quoteCurrency": "IDR",
     "financialCurrency": "IDR",
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
+    "epsCandidates": [
+      {
+        "source": "Yahoo trailingEps",
+        "value": 3.211
+      },
+      {
+        "source": "Price / Yahoo trailingPE",
+        "value": 3.210999856165425
+      }
+    ],
+    "epsSource": "Yahoo TTM cross-check",
     "growthNormalizedLegacy": 0.0284235,
     "growthNormalizedQuarterly": null
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "5c9835fa18440c96bf4ee77b44f69cc2ae485ca7",
-  "analysisStatus": "INDIKATIF",
+  "engineCommit": "ae843b7296c0eaf4b462667d0e4bbe3bd2e967b5",
+  "analysisStatus": "REVIEW",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
-    {
-      "name": "P/E & Graham",
-      "family": "earnings",
-      "status": "NOT_APPLICABLE",
-      "reason": "EPS tidak tersedia/tervalidasi.",
-      "inputs": {}
-    },
     {
       "name": "PBV & Graham",
       "family": "book",
@@ -169,8 +203,8 @@
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "status": "NOT_APPLICABLE",
+      "reason": "Riwayat pembayaran dividen belum cukup.",
       "inputs": {}
     }
   ],
@@ -240,10 +274,16 @@
     "consensus": "One consensus vote per independent family; cross-family disagreement is preserved as uncertainty."
   },
   "valuationReview": {
-    "required": false,
-    "status": "LIMITED_EVIDENCE",
-    "reason": "INSUFFICIENT_INDEPENDENT_FAMILIES",
-    "policy": "Indicative FV is method-derived; market price is not a valuation anchor."
+    "required": true,
+    "status": "REVIEW",
+    "reason": "CROSS_FAMILY_CONFLICT",
+    "baseToPrice": 0.38445885676842306,
+    "thresholds": {
+      "low": 0.25,
+      "high": 3.0
+    },
+    "familySpreadRatio": 3.654101361423691,
+    "policy": "Conflicting independent valuation families widen the range and reduce confidence; minority families are not discarded."
   },
   "engineGeneration": "3.19-sector-waterfall",
   "qcVersion": "3.20-family-consensus-qc"

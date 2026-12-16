@@ -1,7 +1,7 @@
 {
   "ticker": "PTMP.JK",
   "name": "PT Mitra Pack Tbk",
-  "asOf": "2026-12-15T06:54:08.076782+00:00",
+  "asOf": "2026-12-16T04:29:44.520447+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -98,12 +98,12 @@
     "terminalGrowth": 0.035
   },
   "technical": {
-    "ma20": 38.05,
-    "ma50": 40.26,
-    "ma200": 57.425,
-    "rsi14": 38.46153846153846,
-    "return1m": -0.125,
-    "return3m": -0.46153846153846156
+    "ma20": 37.75,
+    "ma50": 39.92,
+    "ma200": 57.21,
+    "rsi14": 35.71428571428572,
+    "return1m": -0.10256410256410253,
+    "return3m": -0.453125
   },
   "quality": {
     "cashConversion": null,
@@ -116,7 +116,7 @@
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
       "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten."
     ],
-    "historyYears": 3.7782340862423,
+    "historyYears": 3.780971937029432,
     "validMethodCount": 2,
     "independentFamilies": 2,
     "diagnosticCount": 3,
@@ -173,7 +173,7 @@
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "5c9835fa18440c96bf4ee77b44f69cc2ae485ca7",
+  "engineCommit": "ae843b7296c0eaf4b462667d0e4bbe3bd2e967b5",
   "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
@@ -187,15 +187,19 @@
     {
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
+      "status": "NEGATIVE",
+      "reason": "Hasil nol/negatif/tidak lengkap; tidak masuk Composite FV.",
+      "inputs": {
+        "bear": -0.2439588314973166,
+        "base": 25.336704415582027,
+        "bull": 50.91736766266137
+      }
     },
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "status": "NOT_APPLICABLE",
+      "reason": "Riwayat pembayaran dividen belum cukup.",
       "inputs": {}
     }
   ],
@@ -206,10 +210,16 @@
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.0015243665801321082
+          }
+        ],
+        "normalGrowth": -0.0015243665801321082,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebitda": {
         "observations": [],
@@ -236,14 +246,27 @@
         "validGrowthCount": 0
       },
       "freeCashFlow": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.9976419031266099
+          }
+        ],
+        "normalGrowth": -0.75,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       }
     },
-    "latestStatementPeriod": null,
-    "latestGrowthObservationPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2026,
+      "quarter": 3,
+      "periodEnd": "2026-09-30"
+    },
+    "latestGrowthObservationPeriod": {
+      "year": 2026,
+      "quarter": 3
+    },
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."

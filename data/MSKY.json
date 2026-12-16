@@ -1,7 +1,7 @@
 {
   "ticker": "MSKY.JK",
   "name": "PT MNC Sky Vision Tbk",
-  "asOf": "2026-12-15T06:55:55.370161+00:00",
+  "asOf": "2026-12-16T04:31:32.039282+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,11 +18,11 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 32.84051649467717,
-    "base": 54.72676432701175,
-    "bull": 77.88789397877474,
-    "dispersion": 0.36076521041988285,
-    "agreement": "LOW",
+    "bear": 44.76158604460389,
+    "base": 67.47870659922482,
+    "bull": 90.19582715384577,
+    "dispersion": 0.0768179595245609,
+    "agreement": "HIGH",
     "available": true,
     "indicative": false,
     "referenceOnly": false,
@@ -51,7 +51,26 @@
       "warning": null,
       "explanation": "BVPS tervalidasi dikalikan median P/BV historis 5 tahun.",
       "included": true,
-      "normalizedWeight": 0.21244309559939298,
+      "normalizedWeight": 0.1629802095459837,
+      "qcStatus": "VALID"
+    },
+    {
+      "name": "Historical EV/EBITDA",
+      "family": "enterprise",
+      "bear": 48.20879999999999,
+      "base": 66.0,
+      "bull": 83.79120000000002,
+      "confidence": 0.82,
+      "relevance": 0.9,
+      "rawWeight": 0.738,
+      "bands": {
+        "mean": 11.026944267452265,
+        "sd": 2.4423014613573946
+      },
+      "warning": null,
+      "explanation": "Enterprise value berbasis median EV/EBITDA historis dengan debt/cash/EBITDA dinormalisasi ke mata uang harga.",
+      "included": true,
+      "normalizedWeight": 0.42956926658905703,
       "qcStatus": "VALID"
     },
     {
@@ -75,7 +94,7 @@
         ]
       },
       "included": true,
-      "normalizedWeight": 0.5311077389984825,
+      "normalizedWeight": 0.4074505238649592,
       "qcStatus": "VALID",
       "countsForIndependence": true
     },
@@ -99,10 +118,11 @@
           1.6
         ]
       },
-      "included": true,
-      "normalizedWeight": 0.2564491654021244,
-      "qcStatus": "VALID",
-      "countsForIndependence": true
+      "included": false,
+      "normalizedWeight": 0,
+      "qcStatus": "OUTLIER",
+      "countsForIndependence": true,
+      "qcReason": "Ditolak cross-method outlier: deviasi 2.31x dari median metode."
     }
   ],
   "dcfDiagnostics": {
@@ -115,12 +135,12 @@
     "terminalGrowth": 0.035
   },
   "technical": {
-    "ma20": 31.3,
-    "ma50": 34.24,
-    "ma200": 60.67,
-    "rsi14": 50.0,
-    "return1m": -0.1428571428571429,
-    "return3m": -0.5833333333333333
+    "ma20": 31.1,
+    "ma50": 33.92,
+    "ma200": 60.415,
+    "rsi14": 46.15384615384615,
+    "return1m": -0.11764705882352944,
+    "return3m": -0.5588235294117647
   },
   "quality": {
     "cashConversion": null,
@@ -132,15 +152,18 @@
     "guards": [
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
       "DCF ditolak economic sanity guard karena hasil tidak konsisten dengan skala harga pasar.",
-      "FCF Yield ditolak economic sanity guard karena hasil tidak konsisten dengan skala harga pasar."
+      "FCF Yield ditolak economic sanity guard karena hasil tidak konsisten dengan skala harga pasar.",
+      "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten."
     ],
     "historyYears": 4.999315537303217,
     "validMethodCount": 3,
     "independentFamilies": 3,
-    "diagnosticCount": 3,
-    "outlierMethodCount": 0,
-    "reviewFlags": [],
-    "valuationConfidence": 64,
+    "diagnosticCount": 2,
+    "outlierMethodCount": 1,
+    "reviewFlags": [
+      "LARGE_MARKET_GAP"
+    ],
+    "valuationConfidence": 61,
     "familyConsensus": [
       {
         "family": "book",
@@ -153,6 +176,16 @@
         "weight": 0.25
       },
       {
+        "family": "enterprise",
+        "methods": [
+          "Historical EV/EBITDA"
+        ],
+        "bear": 48.20879999999999,
+        "base": 66.0,
+        "bull": 83.79120000000002,
+        "weight": 0.25
+      },
+      {
         "family": "enterprise_earnings",
         "methods": [
           "EV / EBIT"
@@ -161,20 +194,10 @@
         "base": 74.43611979767448,
         "bull": 96.6268814615373,
         "weight": 0.25
-      },
-      {
-        "family": "revenue",
-        "methods": [
-          "EV / Sales"
-        ],
-        "bear": 12.445591350219823,
-        "base": 27.74417318336077,
-        "bull": 46.86740047478693,
-        "weight": 0.25
       }
     ],
     "familyConsensusCount": 3,
-    "crossFamilySpreadRatio": 2.682946048012584,
+    "crossFamilySpreadRatio": 1.2005825773818464,
     "forensicChecks": []
   },
   "raw": {
@@ -184,7 +207,7 @@
     "currentPBV": 0.3838265596360291,
     "roe": -0.00704,
     "fcf": 223576997888.0,
-    "growthNormalized": -0.03,
+    "growthNormalized": -0.24166050577949894,
     "costOfEquity": 0.105,
     "terminalGrowth": 0.035,
     "marketCap": 299155554304.0,
@@ -194,13 +217,14 @@
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
+    "epsCandidates": [],
     "growthNormalizedLegacy": -0.03,
-    "growthNormalizedQuarterly": null
+    "growthNormalizedQuarterly": -0.24166050577949894
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "5c9835fa18440c96bf4ee77b44f69cc2ae485ca7",
+  "engineCommit": "ae843b7296c0eaf4b462667d0e4bbe3bd2e967b5",
   "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
@@ -212,49 +236,66 @@
       "inputs": {}
     },
     {
-      "name": "Historical EV/EBITDA",
-      "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
-    },
-    {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "status": "NOT_APPLICABLE",
+      "reason": "Riwayat pembayaran dividen belum cukup.",
       "inputs": {}
     }
   ],
   "quarterlyNormalization": {
-    "status": "INSUFFICIENT",
-    "sustainableGrowth": null,
-    "confidence": 0.25,
+    "status": "READY",
+    "sustainableGrowth": -0.24166050577949894,
+    "confidence": 0.72,
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.5353593518858653
+          }
+        ],
+        "normalGrowth": -0.5353593518858653,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebitda": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.9924846147301551
+          }
+        ],
+        "normalGrowth": -0.75,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebit": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.6857665166198179
+          }
+        ],
+        "normalGrowth": -0.6857665166198179,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "netIncome": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.1694341762991649
+          }
+        ],
+        "normalGrowth": -0.1694341762991649,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "operatingCashFlow": {
         "observations": [],
@@ -263,14 +304,27 @@
         "validGrowthCount": 0
       },
       "freeCashFlow": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.4901769646070786
+          }
+        ],
+        "normalGrowth": -0.4901769646070786,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       }
     },
-    "latestStatementPeriod": null,
-    "latestGrowthObservationPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2026,
+      "quarter": 3,
+      "periodEnd": "2026-09-30"
+    },
+    "latestGrowthObservationPeriod": {
+      "year": 2026,
+      "quarter": 3
+    },
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."
@@ -295,7 +349,7 @@
     "required": false,
     "status": "PASS",
     "reason": null,
-    "baseToPrice": 1.8242254775670583,
+    "baseToPrice": 2.249290219974161,
     "thresholds": {
       "low": 0.25,
       "high": 3.0
