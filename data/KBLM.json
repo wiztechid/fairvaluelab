@@ -1,7 +1,7 @@
 {
   "ticker": "KBLM.JK",
   "name": "PT Kabelindo Murni Tbk",
-  "asOf": "2026-12-23T16:49:11.420602+00:00",
+  "asOf": "2026-12-24T16:41:55.206765+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,16 +18,16 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 180.46252396059558,
-    "base": 239.75,
-    "bull": 357.05279974546994,
+    "bear": 505.71446857142854,
+    "base": 855.5231994988467,
+    "bull": 1011.4289371428571,
     "dispersion": null,
     "agreement": "SINGLE_METHOD",
     "available": false,
     "indicative": false,
     "referenceOnly": true,
     "evidenceLevel": "REFERENCE",
-    "referenceMethod": "Historical Dividend Yield"
+    "referenceMethod": "FCF Yield"
   },
   "methods": [
     {
@@ -44,48 +44,7 @@
       "explanation": "Free cash flow per saham dibandingkan required cash yield.",
       "included": false,
       "normalizedWeight": 0,
-      "qcStatus": "OUTLIER",
-      "qcReason": "Ditolak cross-method outlier: deviasi 3.57x dari median metode."
-    },
-    {
-      "name": "Historical Dividend Yield",
-      "family": "income",
-      "bear": 180.46252396059558,
-      "base": 239.75,
-      "bull": 357.05279974546994,
-      "confidence": 0.68,
-      "relevance": 0.65,
-      "rawWeight": 0.44200000000000006,
-      "bands": {
-        "mean": 0.029197080291970802,
-        "sd": 0.009592136695421364
-      },
-      "warning": null,
-      "explanation": "Dividend per saham terbaru terhadap median dividend yield historis 5 tahun.",
-      "included": false,
-      "normalizedWeight": 0,
       "qcStatus": "VALID"
-    },
-    {
-      "name": "Earnings Power Value",
-      "family": "earnings_power",
-      "bear": 23.117713703593562,
-      "base": 29.638094491786617,
-      "bull": 36.15847527997967,
-      "confidence": 0.72,
-      "relevance": 1.0,
-      "rawWeight": 0.72,
-      "warning": null,
-      "explanation": "No-growth earnings power: EPS tervalidasi dikapitalisasi dengan required return. Growth tidak dipakai sebagai pengerek nilai.",
-      "bands": {
-        "eps": 3.1119999216375946,
-        "requiredReturn": 0.105
-      },
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "OUTLIER",
-      "countsForIndependence": true,
-      "qcReason": "Ditolak cross-method outlier: deviasi 8.09x dari median metode."
     }
   ],
   "dcfDiagnostics": {
@@ -117,33 +76,32 @@
       "P/BV tidak lolos sanity check atau BVPS tidak tervalidasi; Historical PBV dinonaktifkan.",
       "DCF ditolak economic sanity guard karena hasil tidak konsisten dengan skala harga pasar.",
       "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
-      "EPS TTM dipulihkan dengan cross-check Yahoo TTM cross-check: 3.1120 per saham.",
       "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
-      "Referensi Nilai dari satu metode valid (Historical Dividend Yield); belum cukup bukti untuk FV gabungan."
+      "Referensi Nilai dari satu metode valid (FCF Yield); belum cukup bukti untuk FV gabungan."
     ],
     "historyYears": 4.999315537303217,
     "validMethodCount": 1,
     "independentFamilies": 1,
-    "diagnosticCount": 2,
-    "outlierMethodCount": 2,
+    "diagnosticCount": 4,
+    "outlierMethodCount": 0,
     "reviewFlags": [],
     "valuationConfidence": 26,
     "familyConsensus": [
       {
-        "family": "income",
+        "family": "cashflow",
         "methods": [
-          "Historical Dividend Yield"
+          "FCF Yield"
         ],
-        "bear": 180.46252396059558,
-        "base": 239.75,
-        "bull": 357.05279974546994,
+        "bear": 505.71446857142854,
+        "base": 855.5231994988467,
+        "bull": 1011.4289371428571,
         "weight": 0.25
       }
     ],
     "familyConsensusCount": 1
   },
   "raw": {
-    "epsTTM": 3.1119999216375946,
+    "epsTTM": null,
     "bvps": null,
     "currentPE": null,
     "currentPBV": null,
@@ -159,27 +117,23 @@
     "fxApplied": false,
     "fxPair": null,
     "fxFactor": 1.0,
-    "epsCandidates": [
-      {
-        "source": "Yahoo trailingEps",
-        "value": 3.112
-      },
-      {
-        "source": "Price / Yahoo trailingPE",
-        "value": 3.1119998432751887
-      }
-    ],
-    "epsSource": "Yahoo TTM cross-check",
     "growthNormalizedLegacy": 0.052106249025,
     "growthNormalizedQuarterly": null
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "a8deb40d4ca1abb0948e499630cdcbd0d9f835a5",
+  "engineCommit": "2837057863c66f6d05f6bbe4de7117a4ae3309d3",
   "analysisStatus": "REFERENSI",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
+    {
+      "name": "P/E & Graham",
+      "family": "earnings",
+      "status": "NOT_APPLICABLE",
+      "reason": "EPS tidak tersedia/tervalidasi.",
+      "inputs": {}
+    },
     {
       "name": "PBV & Graham",
       "family": "book",
@@ -192,6 +146,13 @@
       "family": "enterprise",
       "status": "NOT_APPLICABLE",
       "reason": "EBITDA tidak tersedia.",
+      "inputs": {}
+    },
+    {
+      "name": "Historical Dividend Yield",
+      "family": "income",
+      "status": "INVALID",
+      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
       "inputs": {}
     }
   ],

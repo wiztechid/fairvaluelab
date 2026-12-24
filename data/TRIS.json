@@ -1,7 +1,7 @@
 {
   "ticker": "TRIS.JK",
   "name": "PT Trisula International Tbk",
-  "asOf": "2026-12-23T16:52:45.684510+00:00",
+  "asOf": "2026-12-24T16:44:41.385523+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,10 +18,10 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 125.15137440461535,
-    "base": 189.72643943094363,
-    "bull": 308.646612208818,
-    "dispersion": 0.33785630548783463,
+    "bear": 31.517143717880067,
+    "base": 85.03049071649495,
+    "bull": 148.5461261433244,
+    "dispersion": 0.5315470357243429,
     "agreement": "LOW",
     "available": true,
     "indicative": false,
@@ -42,7 +42,7 @@
       "warning": "Porsi nilai jangka panjang tinggi",
       "explanation": "Estimasi nilai saham dari arus kas masa depan yang didiskontokan.",
       "included": true,
-      "normalizedWeight": 0.33442622950819667,
+      "normalizedWeight": 0.3344262295081967,
       "qcStatus": "VALID"
     },
     {
@@ -58,26 +58,7 @@
       "warning": null,
       "explanation": "Free cash flow per saham dibandingkan required cash yield.",
       "included": true,
-      "normalizedWeight": 0.26557377049180325,
-      "qcStatus": "VALID"
-    },
-    {
-      "name": "Historical Dividend Yield",
-      "family": "income",
-      "bear": 168.62195875822255,
-      "base": 244.41094600431964,
-      "bull": 443.94843540923887,
-      "confidence": 0.68,
-      "relevance": 0.85,
-      "rawWeight": 0.5780000000000001,
-      "bands": {
-        "mean": 0.04097345132743363,
-        "sd": 0.018415966716031407
-      },
-      "warning": null,
-      "explanation": "Dividend per saham terbaru terhadap median dividend yield historis 5 tahun.",
-      "included": true,
-      "normalizedWeight": 0.40000000000000013,
+      "normalizedWeight": 0.2655737704918033,
       "qcStatus": "VALID"
     },
     {
@@ -95,11 +76,10 @@
         "eps": 3.677000100419341,
         "requiredReturn": 0.105
       },
-      "included": false,
-      "normalizedWeight": 0,
-      "qcStatus": "OUTLIER",
-      "countsForIndependence": true,
-      "qcReason": "Ditolak cross-method outlier: deviasi 3.74x dari median metode."
+      "included": true,
+      "normalizedWeight": 0.4,
+      "qcStatus": "VALID",
+      "countsForIndependence": true
     }
   ],
   "dcfDiagnostics": {
@@ -134,10 +114,12 @@
     "historyYears": 4.999315537303217,
     "validMethodCount": 3,
     "independentFamilies": 2,
-    "diagnosticCount": 2,
-    "outlierMethodCount": 1,
-    "reviewFlags": [],
-    "valuationConfidence": 54,
+    "diagnosticCount": 3,
+    "outlierMethodCount": 0,
+    "reviewFlags": [
+      "CROSS_FAMILY_CONFLICT"
+    ],
+    "valuationConfidence": 39,
     "familyConsensus": [
       {
         "family": "cashflow",
@@ -151,18 +133,18 @@
         "weight": 0.25
       },
       {
-        "family": "income",
+        "family": "earnings_power",
         "methods": [
-          "Historical Dividend Yield"
+          "Earnings Power Value"
         ],
-        "bear": 168.62195875822255,
-        "base": 244.41094600431964,
-        "bull": 443.94843540923887,
+        "bear": 27.31485788882939,
+        "base": 35.019048575422296,
+        "bull": 42.7232392620152,
         "weight": 0.25
       }
     ],
     "familyConsensusCount": 2,
-    "crossFamilySpreadRatio": 1.8098892753712765,
+    "crossFamilySpreadRatio": 3.8562421982059556,
     "forensicChecks": []
   },
   "raw": {
@@ -199,8 +181,8 @@
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "a8deb40d4ca1abb0948e499630cdcbd0d9f835a5",
-  "analysisStatus": "SIAP",
+  "engineCommit": "2837057863c66f6d05f6bbe4de7117a4ae3309d3",
+  "analysisStatus": "REVIEW",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
     {
@@ -215,6 +197,13 @@
       "family": "enterprise",
       "status": "NOT_APPLICABLE",
       "reason": "EBITDA tidak tersedia.",
+      "inputs": {}
+    },
+    {
+      "name": "Historical Dividend Yield",
+      "family": "income",
+      "status": "INVALID",
+      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
       "inputs": {}
     }
   ],
@@ -284,14 +273,16 @@
     "consensus": "One consensus vote per independent family; cross-family disagreement is preserved as uncertainty."
   },
   "valuationReview": {
-    "required": false,
-    "status": "PASS",
-    "reason": null,
-    "baseToPrice": 1.2008002495629344,
+    "required": true,
+    "status": "REVIEW",
+    "reason": "CROSS_FAMILY_CONFLICT",
+    "baseToPrice": 0.5381676627626263,
     "thresholds": {
       "low": 0.25,
       "high": 3.0
-    }
+    },
+    "familySpreadRatio": 3.8562421982059556,
+    "policy": "Conflicting independent valuation families widen the range and reduce confidence; minority families are not discarded."
   },
   "engineGeneration": "3.19-sector-waterfall",
   "qcVersion": "3.20-family-consensus-qc"
