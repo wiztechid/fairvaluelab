@@ -1,7 +1,7 @@
 {
   "ticker": "PTIS.JK",
   "name": "PT Indo Straits Tbk",
-  "asOf": "2026-12-24T16:40:21.173000+00:00",
+  "asOf": "2026-12-25T16:43:57.185643+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,67 +18,90 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 277.28746791551464,
-    "base": 400.17381338788846,
-    "bull": 644.3120300798687,
-    "dispersion": 0.2147133065412231,
-    "agreement": "LIMITED",
-    "available": false,
-    "indicative": true,
+    "bear": 225.36498468408308,
+    "base": 347.61912364991645,
+    "bull": 480.66687267030966,
+    "dispersion": 0.19460541334857567,
+    "agreement": "MEDIUM",
+    "available": true,
+    "indicative": false,
     "referenceOnly": false,
-    "evidenceLevel": "INDICATIVE"
+    "familyConsensus": true
   },
   "methods": [
     {
       "name": "Historical PBV 5Y",
       "family": "book",
-      "bear": 214.3446254346594,
-      "base": 328.842807858548,
-      "bull": 443.3409902824366,
+      "bear": 215.2558850838611,
+      "base": 330.24084236080813,
+      "bull": 445.2257996377552,
       "confidence": 0.8,
       "relevance": 0.385,
       "rawWeight": 0.30800000000000005,
       "bands": {
         "mean": 0.4848592807228751,
         "sd": 0.16882080145113956,
-        "current": 0.3273258765226794,
-        "z": -0.9331397721494012,
-        "minus1": 214.3446254346594,
-        "base": 328.842807858548,
-        "plus1": 443.3409902824366,
+        "current": 0.3259401821743066,
+        "z": -0.941347850398419,
+        "minus1": 215.2558850838611,
+        "base": 330.24084236080813,
+        "plus1": 445.2257996377552,
         "coverageYears": 4.999315537303217
       },
       "warning": null,
       "explanation": "BVPS tervalidasi dikalikan median P/BV historis 5 tahun.",
-      "included": false,
-      "normalizedWeight": 0,
+      "included": true,
+      "normalizedWeight": 0.36299351797289336,
+      "qcStatus": "VALID"
+    },
+    {
+      "name": "EV / Sales",
+      "family": "revenue",
+      "bear": 235.4740842843051,
+      "base": 364.9974049390247,
+      "bull": 516.1079457028642,
+      "confidence": 0.52,
+      "relevance": 0.65,
+      "rawWeight": 0.338,
+      "warning": null,
+      "explanation": "Fallback revenue valuation untuk bisnis dengan laba belum defensible; confidence sengaja dibatasi.",
+      "bands": {
+        "revenue": 237530788550.0,
+        "netDebt": -22660815375.0,
+        "multipleBand": [
+          0.45,
+          0.75,
+          1.1
+        ]
+      },
+      "included": true,
+      "normalizedWeight": 0.3983500294637595,
       "qcStatus": "VALID",
-      "indicativeWeight": 0.6033300685602351
+      "countsForIndependence": true
     },
     {
       "name": "Adjusted Asset Floor",
       "family": "asset_floor",
-      "bear": 373.0227542567661,
-      "base": 508.6673921683174,
-      "bull": 644.3120300798687,
+      "bear": 374.60861433372844,
+      "base": 510.8299286369024,
+      "bull": 647.0512429400763,
       "confidence": 0.45,
       "relevance": 0.45,
       "rawWeight": 0.2025,
       "warning": null,
       "explanation": "Konservatif: haircut terhadap book value sebagai asset floor; bukan RNAV dan tidak dihitung sebagai bukti independen.",
       "bands": {
-        "bvps": 678.2231895577565,
+        "bvps": 681.1065715158699,
         "haircut": [
           0.55,
           0.75,
           0.95
         ]
       },
-      "included": false,
-      "normalizedWeight": 0,
+      "included": true,
+      "normalizedWeight": 0.23865645256334705,
       "qcStatus": "VALID",
-      "countsForIndependence": false,
-      "indicativeWeight": 0.3966699314397649
+      "countsForIndependence": false
     }
   ],
   "dcfDiagnostics": null,
@@ -100,40 +123,49 @@
     "guards": [
       "Laporan keuangan dinormalisasi USD→IDR dengan FX Yahoo; data historis memakai FX terdekat tanggal laporan.",
       "P/E tidak lolos sanity check atau EPS tidak tervalidasi; Historical P/E dinonaktifkan.",
-      "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
-      "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
-      "FV Indikatif diterbitkan karena >=2 metode valid tersedia tetapi bukti keluarga independen belum cukup untuk Composite FV penuh."
+      "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten."
     ],
     "historyYears": 4.999315537303217,
-    "validMethodCount": 2,
-    "independentFamilies": 1,
+    "validMethodCount": 3,
+    "independentFamilies": 2,
     "diagnosticCount": 4,
     "outlierMethodCount": 0,
     "reviewFlags": [],
-    "valuationConfidence": 46,
-    "indicativeMethodCount": 2,
+    "valuationConfidence": 73,
     "familyConsensus": [
       {
         "family": "book",
         "methods": [
           "Historical PBV 5Y"
         ],
-        "bear": 214.3446254346594,
-        "base": 328.842807858548,
-        "bull": 443.3409902824366,
+        "bear": 215.2558850838611,
+        "base": 330.24084236080813,
+        "bull": 445.2257996377552,
+        "weight": 0.25
+      },
+      {
+        "family": "revenue",
+        "methods": [
+          "EV / Sales"
+        ],
+        "bear": 235.4740842843051,
+        "base": 364.9974049390247,
+        "bull": 516.1079457028642,
         "weight": 0.25
       }
     ],
-    "familyConsensusCount": 1
+    "familyConsensusCount": 2,
+    "crossFamilySpreadRatio": 1.105246105629306,
+    "forensicChecks": []
   },
   "raw": {
     "epsTTM": null,
-    "bvps": 678.2231895577565,
+    "bvps": 681.1065715158699,
     "currentPE": null,
-    "currentPBV": 0.3273258765226794,
+    "currentPBV": 0.3259401821743066,
     "roe": -0.00733,
-    "fcf": -1086490993.0,
-    "growthNormalized": 0.18,
+    "fcf": -1091110075.0,
+    "growthNormalized": 0.35,
     "costOfEquity": 0.1128224,
     "terminalGrowth": 0.035,
     "marketCap": 122136698880.0,
@@ -142,15 +174,16 @@
     "financialCurrency": "USD",
     "fxApplied": true,
     "fxPair": "USDIDR=X",
-    "fxFactor": 18347.0,
+    "fxFactor": 18425.0,
+    "epsCandidates": [],
     "growthNormalizedLegacy": 0.18,
-    "growthNormalizedQuarterly": null
+    "growthNormalizedQuarterly": 0.35
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "2837057863c66f6d05f6bbe4de7117a4ae3309d3",
-  "analysisStatus": "INDIKATIF",
+  "engineCommit": "37a758aabb076ff7229c5cd02679a445d85f1beb",
+  "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
     {
@@ -166,53 +199,79 @@
       "status": "NEGATIVE",
       "reason": "FCF negatif; metode cashflow dilewati.",
       "inputs": {
-        "fcf": -1086490993.0
+        "fcf": -1091110075.0
       }
     },
     {
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
+      "status": "NEGATIVE",
+      "reason": "EBITDA negatif/nol.",
+      "inputs": {
+        "ebitda": -10525815575.0
+      }
     },
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "status": "NOT_APPLICABLE",
+      "reason": "Riwayat dividend yield valid kurang dari 3 periode.",
       "inputs": {}
     }
   ],
   "quarterlyNormalization": {
-    "status": "INSUFFICIENT",
-    "sustainableGrowth": null,
-    "confidence": 0.25,
+    "status": "READY",
+    "sustainableGrowth": 0.35,
+    "confidence": 0.72,
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 0.3756734604408525
+          }
+        ],
+        "normalGrowth": 0.3756734604408525,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebitda": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 9.446470812666922
+          }
+        ],
+        "normalGrowth": 1.5,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebit": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 9.65768225611421
+          }
+        ],
+        "normalGrowth": 1.5,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "netIncome": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 33.45742927767097
+          }
+        ],
+        "normalGrowth": 1.5,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "operatingCashFlow": {
         "observations": [],
@@ -221,14 +280,27 @@
         "validGrowthCount": 0
       },
       "freeCashFlow": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.21437393813543326
+          }
+        ],
+        "normalGrowth": -0.21437393813543326,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       }
     },
-    "latestStatementPeriod": null,
-    "latestGrowthObservationPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2026,
+      "quarter": 3,
+      "periodEnd": "2026-09-30"
+    },
+    "latestGrowthObservationPeriod": {
+      "year": 2026,
+      "quarter": 3
+    },
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."
@@ -251,9 +323,13 @@
   },
   "valuationReview": {
     "required": false,
-    "status": "LIMITED_EVIDENCE",
-    "reason": "INSUFFICIENT_INDEPENDENT_FAMILIES",
-    "policy": "Indicative FV is method-derived; market price is not a valuation anchor."
+    "status": "PASS",
+    "reason": null,
+    "baseToPrice": 1.565851908332957,
+    "thresholds": {
+      "low": 0.25,
+      "high": 3.0
+    }
   },
   "engineGeneration": "3.19-sector-waterfall",
   "qcVersion": "3.20-family-consensus-qc"

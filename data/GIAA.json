@@ -1,7 +1,7 @@
 {
   "ticker": "GIAA.JK",
   "name": "PT. Garuda Indonesia (Persero) Tbk",
-  "asOf": "2026-12-24T16:47:09.456504+00:00",
+  "asOf": "2026-12-25T16:52:29.219803+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -32,9 +32,9 @@
     {
       "name": "FCF Yield",
       "family": "cashflow",
-      "bear": 52.65159518856816,
-      "base": 93.60283589078784,
-      "bull": 105.30319037713632,
+      "bear": 52.875436929708854,
+      "base": 94.00077676392685,
+      "bull": 105.75087385941771,
       "confidence": 0.75,
       "relevance": 0.9450000000000001,
       "rawWeight": 0.70875,
@@ -49,16 +49,16 @@
     {
       "name": "Adjusted Asset Floor",
       "family": "asset_floor",
-      "bear": 0.242433363673165,
-      "base": 0.3305909504634068,
-      "bull": 0.4187485372536486,
+      "bear": 0.2434640391169164,
+      "base": 0.33199641697761323,
+      "bull": 0.42052879483831007,
       "confidence": 0.45,
       "relevance": 0.45,
       "rawWeight": 0.2025,
       "warning": null,
       "explanation": "Konservatif: haircut terhadap book value sebagai asset floor; bukan RNAV dan tidak dihitung sebagai bukti independen.",
       "bands": {
-        "bvps": 0.4407879339512091,
+        "bvps": 0.4426618893034843,
         "haircut": [
           0.55,
           0.75,
@@ -74,8 +74,8 @@
   ],
   "dcfDiagnostics": {
     "terminalValueShare": 0.7702122563552384,
-    "bearTerminalValueShare": 0.6984271351852179,
-    "bullTerminalValueShare": 0.8086561220000493,
+    "bearTerminalValueShare": 0.698427135185218,
+    "bullTerminalValueShare": 0.8086561220000491,
     "warning": true,
     "growth": 0.17890039979489458,
     "costOfEquity": 0.105,
@@ -103,6 +103,7 @@
       "P/BV tidak lolos sanity check atau BVPS tidak tervalidasi; Historical PBV dinonaktifkan.",
       "DCF ditolak economic sanity guard karena hasil tidak konsisten dengan skala harga pasar.",
       "Composite FV belum diterbitkan: dibutuhkan minimal 2 metode dari keluarga valuasi independen.",
+      "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten.",
       "Composite FV tidak diterbitkan: minimal 2 keluarga valuasi independen wajib lolos QC.",
       "Belum dapat dinilai: tidak ada metode fundamental yang lolos QC. Harga pasar hanya ditampilkan sebagai harga pasar."
     ],
@@ -118,12 +119,12 @@
   },
   "raw": {
     "epsTTM": null,
-    "bvps": 0.4407879339512091,
+    "bvps": 0.4426618893034843,
     "currentPE": null,
-    "currentPBV": 90.74658564593923,
+    "currentPBV": 90.36242099571491,
     "roe": null,
-    "fcf": 2876862145808.0,
-    "growthNormalized": 0.17890039979489458,
+    "fcf": 2889092769200.0,
+    "growthNormalized": 0.09548415463028986,
     "costOfEquity": 0.105,
     "terminalGrowth": 0.035,
     "marketCap": 13659900215296.0,
@@ -132,14 +133,15 @@
     "financialCurrency": "USD",
     "fxApplied": true,
     "fxPair": "USDIDR=X",
-    "fxFactor": 18347.0,
+    "fxFactor": 18425.0,
+    "epsCandidates": [],
     "growthNormalizedLegacy": 0.17890039979489458,
-    "growthNormalizedQuarterly": null
+    "growthNormalizedQuarterly": 0.09548415463028986
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "2837057863c66f6d05f6bbe4de7117a4ae3309d3",
+  "engineCommit": "37a758aabb076ff7229c5cd02679a445d85f1beb",
   "analysisStatus": "BELUM_DINILAI",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
@@ -153,29 +155,69 @@
     {
       "name": "Historical EV/EBITDA",
       "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
+      "status": "NEGATIVE",
+      "reason": "Hasil nol/negatif/tidak lengkap; tidak masuk Composite FV.",
+      "inputs": {
+        "bear": -49.091465261905576,
+        "base": -31.394555315160204,
+        "bull": -13.697645368414817
+      }
     },
     {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "status": "NOT_APPLICABLE",
+      "reason": "Riwayat pembayaran dividen belum cukup.",
       "inputs": {}
+    },
+    {
+      "name": "EV / EBIT",
+      "family": "enterprise_earnings",
+      "status": "INVALID",
+      "reason": "Input fundamental tidak menghasilkan nilai positif lengkap.",
+      "inputs": {
+        "ebit": 3158928460325.0,
+        "netDebt": 51657599316675.0,
+        "multipleBand": [
+          7,
+          10,
+          13
+        ]
+      }
+    },
+    {
+      "name": "EV / Sales",
+      "family": "revenue",
+      "status": "INVALID",
+      "reason": "Input fundamental tidak menghasilkan nilai positif lengkap.",
+      "inputs": {
+        "revenue": 59265937617700.0,
+        "netDebt": 51657599316675.0,
+        "multipleBand": [
+          0.45,
+          0.75,
+          1.1
+        ]
+      }
     }
   ],
   "quarterlyNormalization": {
-    "status": "INSUFFICIENT",
-    "sustainableGrowth": null,
-    "confidence": 0.25,
+    "status": "LIMITED",
+    "sustainableGrowth": 0.09548415463028986,
+    "confidence": 0.56,
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 0.08211028783129093
+          }
+        ],
+        "normalGrowth": 0.08211028783129093,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebitda": {
         "observations": [],
@@ -190,10 +232,16 @@
         "validGrowthCount": 0
       },
       "netIncome": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 2,
+            "growth": 0.10440006582962247
+          }
+        ],
+        "normalGrowth": 0.10440006582962247,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "operatingCashFlow": {
         "observations": [],
@@ -208,8 +256,15 @@
         "validGrowthCount": 0
       }
     },
-    "latestStatementPeriod": null,
-    "latestGrowthObservationPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2026,
+      "quarter": 3,
+      "periodEnd": "2026-09-30"
+    },
+    "latestGrowthObservationPeriod": {
+      "year": 2026,
+      "quarter": 3
+    },
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."

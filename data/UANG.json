@@ -1,7 +1,7 @@
 {
   "ticker": "UANG.JK",
   "name": "PT Pakuan Tbk",
-  "asOf": "2026-12-24T16:46:00.804372+00:00",
+  "asOf": "2026-12-25T16:51:03.098483+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,10 +18,10 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 420.3221401654459,
-    "base": 607.6784861924979,
-    "bull": 795.0348322195497,
-    "dispersion": 0.379299251453753,
+    "bear": 404.5663581682089,
+    "base": 605.4068674271701,
+    "bull": 806.2473766861314,
+    "dispersion": 0.35312396278257696,
     "agreement": "LOW",
     "available": true,
     "indicative": false,
@@ -51,7 +51,7 @@
       "warning": null,
       "explanation": "BVPS tervalidasi dikalikan median P/BV historis 5 tahun.",
       "included": true,
-      "normalizedWeight": 0.18568095296573747,
+      "normalizedWeight": 0.16418720816592464,
       "qcStatus": "VALID"
     },
     {
@@ -75,7 +75,7 @@
       "warning": null,
       "explanation": "EPS TTM tervalidasi (Multi-source EPS median) × median P/E historis 3 tahun. Outlier dinilai relatif terhadap histori emiten.",
       "included": true,
-      "normalizedWeight": 0.22104875353063985,
+      "normalizedWeight": 0.19546096210229125,
       "qcStatus": "VALID"
     },
     {
@@ -99,7 +99,26 @@
       "warning": null,
       "explanation": "EPS TTM tervalidasi (Multi-source EPS median) × median P/E historis 5 tahun. Outlier dinilai relatif terhadap histori emiten.",
       "included": true,
-      "normalizedWeight": 0.22104875353063985,
+      "normalizedWeight": 0.19546096210229125,
+      "qcStatus": "VALID"
+    },
+    {
+      "name": "Historical EV/EBITDA",
+      "family": "enterprise",
+      "bear": 341.5432301792612,
+      "base": 596.3203923658594,
+      "bull": 851.097554552458,
+      "confidence": 0.82,
+      "relevance": 0.65,
+      "rawWeight": 0.533,
+      "bands": {
+        "mean": 15.106098756629084,
+        "sd": 3.9098057813233575
+      },
+      "warning": null,
+      "explanation": "Enterprise value berbasis median EV/EBITDA historis dengan debt/cash/EBITDA dinormalisasi ke mata uang harga.",
+      "included": true,
+      "normalizedWeight": 0.11575632533391249,
       "qcStatus": "VALID"
     },
     {
@@ -115,7 +134,7 @@
       "warning": "Cross-check konservatif; tidak dihitung sebagai keluarga independen.",
       "explanation": "Cross-check konservatif berbasis EPS dan BVPS tervalidasi.",
       "included": true,
-      "normalizedWeight": 0.029473167137418644,
+      "normalizedWeight": 0.026061461613638832,
       "qcStatus": "VALID",
       "countsForIndependence": false
     },
@@ -136,7 +155,7 @@
         "historicalPE": 8.68915180410854
       },
       "included": true,
-      "normalizedWeight": 0.1161734004666585,
+      "normalizedWeight": 0.10272559452709307,
       "qcStatus": "VALID",
       "countsForIndependence": true
     },
@@ -156,9 +175,35 @@
         "requiredReturn": 0.22
       },
       "included": true,
-      "normalizedWeight": 0.17683900282451187,
+      "normalizedWeight": 0.156368769681833,
       "qcStatus": "VALID",
       "countsForIndependence": true
+    },
+    {
+      "name": "EV / EBIT",
+      "family": "enterprise_earnings",
+      "bear": 36.18099173553719,
+      "base": 217.99338842975206,
+      "bull": 399.8057851239669,
+      "confidence": 0.7,
+      "relevance": 1.0,
+      "rawWeight": 0.7,
+      "warning": null,
+      "explanation": "Operating earnings dikapitalisasi pada rentang EV/EBIT sektor lalu dikurangi net debt.",
+      "bands": {
+        "ebit": 73331000000.0,
+        "netDebt": 469538000000.0,
+        "multipleBand": [
+          7,
+          10,
+          13
+        ]
+      },
+      "included": false,
+      "normalizedWeight": 0,
+      "qcStatus": "OUTLIER",
+      "countsForIndependence": true,
+      "qcReason": "Ditolak cross-method outlier: deviasi 2.72x dari median metode."
     },
     {
       "name": "Adjusted Asset Floor",
@@ -180,7 +225,7 @@
         ]
       },
       "included": true,
-      "normalizedWeight": 0.049735969544393965,
+      "normalizedWeight": 0.04397871647301553,
       "qcStatus": "VALID",
       "countsForIndependence": false
     }
@@ -203,10 +248,10 @@
     "totalInputs": 7,
     "guards": [],
     "historyYears": 4.999315537303217,
-    "validMethodCount": 7,
-    "independentFamilies": 4,
-    "diagnosticCount": 3,
-    "outlierMethodCount": 0,
+    "validMethodCount": 8,
+    "independentFamilies": 5,
+    "diagnosticCount": 2,
+    "outlierMethodCount": 1,
     "reviewFlags": [
       "LARGE_MARKET_GAP"
     ],
@@ -234,6 +279,16 @@
         "weight": 0.25
       },
       {
+        "family": "enterprise",
+        "methods": [
+          "Historical EV/EBITDA"
+        ],
+        "bear": 341.5432301792612,
+        "base": 596.3203923658594,
+        "bull": 851.097554552458,
+        "weight": 0.25
+      },
+      {
         "family": "forward_earnings",
         "methods": [
           "Forward Earnings Power"
@@ -254,7 +309,7 @@
         "weight": 0.25
       }
     ],
-    "familyConsensusCount": 4,
+    "familyConsensusCount": 5,
     "crossFamilySpreadRatio": 2.972865797709572,
     "forensicChecks": []
   },
@@ -292,7 +347,7 @@
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "2837057863c66f6d05f6bbe4de7117a4ae3309d3",
+  "engineCommit": "37a758aabb076ff7229c5cd02679a445d85f1beb",
   "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
@@ -306,17 +361,10 @@
       }
     },
     {
-      "name": "Historical EV/EBITDA",
-      "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
-    },
-    {
       "name": "Historical Dividend Yield",
       "family": "income",
-      "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
+      "status": "NOT_APPLICABLE",
+      "reason": "Riwayat pembayaran dividen belum cukup.",
       "inputs": {}
     }
   ],
@@ -327,10 +375,16 @@
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.9008534777942454
+          }
+        ],
+        "normalGrowth": -0.75,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebitda": {
         "observations": [],
@@ -357,14 +411,27 @@
         "validGrowthCount": 0
       },
       "freeCashFlow": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.6030451866404716
+          }
+        ],
+        "normalGrowth": -0.6030451866404716,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       }
     },
-    "latestStatementPeriod": null,
-    "latestGrowthObservationPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2026,
+      "quarter": 3,
+      "periodEnd": "2026-09-30"
+    },
+    "latestGrowthObservationPeriod": {
+      "year": 2026,
+      "quarter": 3
+    },
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."
@@ -389,7 +456,7 @@
     "required": false,
     "status": "PASS",
     "reason": null,
-    "baseToPrice": 0.3249617573221914,
+    "baseToPrice": 0.323746987928968,
     "thresholds": {
       "low": 0.25,
       "high": 3.0

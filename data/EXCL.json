@@ -1,7 +1,7 @@
 {
   "ticker": "EXCL.JK",
   "name": "PT XLSMART Telecom Sejahtera Tbk",
-  "asOf": "2026-12-24T16:46:36.474399+00:00",
+  "asOf": "2026-12-25T16:51:47.904655+00:00",
   "financialPeriod": {
     "periodEnd": "2026-09-30",
     "year": 2026,
@@ -18,10 +18,10 @@
     "sectorSource": "OJK DES Periode I 2026"
   },
   "fairValue": {
-    "bear": 2864.574952777909,
-    "base": 4029.7394530909687,
-    "bull": 5021.096846292911,
-    "dispersion": 0.535853825044281,
+    "bear": 2537.9162957268204,
+    "base": 3479.0014922677733,
+    "bull": 4304.215284067982,
+    "dispersion": 0.5381279540427251,
     "agreement": "LOW",
     "available": true,
     "indicative": false,
@@ -42,7 +42,7 @@
       "warning": "Porsi nilai jangka panjang tinggi",
       "explanation": "Estimasi nilai saham dari arus kas masa depan yang didiskontokan.",
       "included": true,
-      "normalizedWeight": 0.33442622950819667,
+      "normalizedWeight": 0.2947806485174267,
       "qcStatus": "VALID"
     },
     {
@@ -58,7 +58,7 @@
       "warning": null,
       "explanation": "Free cash flow per saham dibandingkan required cash yield.",
       "included": true,
-      "normalizedWeight": 0.26557377049180325,
+      "normalizedWeight": 0.234090514999133,
       "qcStatus": "VALID"
     },
     {
@@ -83,7 +83,26 @@
       "warning": null,
       "explanation": "BVPS tervalidasi dikalikan median P/BV historis 5 tahun.",
       "included": true,
-      "normalizedWeight": 0.24958217270194996,
+      "normalizedWeight": 0.11652505635512399,
+      "qcStatus": "VALID"
+    },
+    {
+      "name": "Historical EV/EBITDA",
+      "family": "enterprise",
+      "bear": 1884.5989816246436,
+      "base": 2377.525570621383,
+      "bull": 2870.452159618121,
+      "confidence": 0.82,
+      "relevance": 1.0,
+      "rawWeight": 0.82,
+      "bands": {
+        "mean": 6.248636735614598,
+        "sd": 0.5419793830125385
+      },
+      "warning": null,
+      "explanation": "Enterprise value berbasis median EV/EBITDA historis dengan debt/cash/EBITDA dinormalisasi ke mata uang harga.",
+      "included": true,
+      "normalizedWeight": 0.28437662562857635,
       "qcStatus": "VALID"
     },
     {
@@ -106,7 +125,7 @@
         ]
       },
       "included": true,
-      "normalizedWeight": 0.15041782729805017,
+      "normalizedWeight": 0.0702271544997399,
       "qcStatus": "VALID",
       "countsForIndependence": false
     }
@@ -140,14 +159,14 @@
       "Adaptive P/E dilewati: EPS positif belum dapat divalidasi dari minimal dua sumber yang konsisten."
     ],
     "historyYears": 4.999315537303217,
-    "validMethodCount": 4,
-    "independentFamilies": 2,
-    "diagnosticCount": 3,
+    "validMethodCount": 5,
+    "independentFamilies": 3,
+    "diagnosticCount": 2,
     "outlierMethodCount": 0,
     "reviewFlags": [
       "LARGE_MARKET_GAP"
     ],
-    "valuationConfidence": 35,
+    "valuationConfidence": 60,
     "familyConsensus": [
       {
         "family": "cashflow",
@@ -169,10 +188,20 @@
         "base": 2599.359987370873,
         "bull": 2862.465577321453,
         "weight": 0.25
+      },
+      {
+        "family": "enterprise",
+        "methods": [
+          "Historical EV/EBITDA"
+        ],
+        "bear": 1884.5989816246436,
+        "base": 2377.525570621383,
+        "bull": 2870.452159618121,
+        "weight": 0.25
       }
     ],
-    "familyConsensusCount": 2,
-    "crossFamilySpreadRatio": 2.100562809822163,
+    "familyConsensusCount": 3,
+    "crossFamilySpreadRatio": 2.2965552868413623,
     "forensicChecks": []
   },
   "raw": {
@@ -182,7 +211,7 @@
     "currentPBV": 1.1072104183132103,
     "roe": -0.11328,
     "fcf": 7839417368576.0,
-    "growthNormalized": 0.039292748618446866,
+    "growthNormalized": -0.1727932421734763,
     "costOfEquity": 0.105,
     "terminalGrowth": 0.035,
     "marketCap": 33032752857088.0,
@@ -194,12 +223,12 @@
     "fxFactor": 1.0,
     "epsCandidates": [],
     "growthNormalizedLegacy": 0.039292748618446866,
-    "growthNormalizedQuarterly": null
+    "growthNormalizedQuarterly": -0.1727932421734763
   },
   "source": "Yahoo Finance via yfinance",
   "universeSource": "OJK KEP-21/D.04/2026 — DES Periode I 2026 (21 Mei 2026)",
   "engineVersion": "3.20-family-consensus",
-  "engineCommit": "2837057863c66f6d05f6bbe4de7117a4ae3309d3",
+  "engineCommit": "37a758aabb076ff7229c5cd02679a445d85f1beb",
   "analysisStatus": "SIAP",
   "freshnessStatus": "FRESH",
   "methodDiagnostics": [
@@ -211,37 +240,62 @@
       "inputs": {}
     },
     {
-      "name": "Historical EV/EBITDA",
-      "family": "enterprise",
-      "status": "NOT_APPLICABLE",
-      "reason": "EBITDA tidak tersedia.",
-      "inputs": {}
-    },
-    {
       "name": "Historical Dividend Yield",
       "family": "income",
+      "status": "OUTLIER",
+      "reason": "Hasil di luar economic sanity guard 0,05x–5x harga pasar.",
+      "inputs": {
+        "bear": 11100.613341071221,
+        "base": 12176.738095238095,
+        "bull": 13483.905954794613,
+        "price": 1815.0
+      }
+    },
+    {
+      "name": "EV / Sales",
+      "family": "revenue",
       "status": "INVALID",
-      "reason": "Model dividen gagal: Too Many Requests. Rate limited. Try after a while.",
-      "inputs": {}
+      "reason": "Input fundamental tidak menghasilkan nilai positif lengkap.",
+      "inputs": {
+        "revenue": 42445960000000.0,
+        "netDebt": 60160871000000.0,
+        "multipleBand": [
+          0.45,
+          0.75,
+          1.1
+        ]
+      }
     }
   ],
   "quarterlyNormalization": {
-    "status": "INSUFFICIENT",
-    "sustainableGrowth": null,
-    "confidence": 0.25,
+    "status": "READY",
+    "sustainableGrowth": -0.1727932421734763,
+    "confidence": 0.64,
     "method": "same-quarter YoY -> median/MAD outlier removal -> recency weighting -> earnings + operating/cash confirmation",
     "metrics": {
       "revenue": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 0.025522657842096397
+          }
+        ],
+        "normalGrowth": 0.025522657842096397,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebitda": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": 0.16051113129052208
+          }
+        ],
+        "normalGrowth": 0.16051113129052208,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "ebit": {
         "observations": [],
@@ -250,10 +304,16 @@
         "validGrowthCount": 0
       },
       "netIncome": {
-        "observations": [],
-        "normalGrowth": null,
+        "observations": [
+          {
+            "year": 2026,
+            "quarter": 3,
+            "growth": -0.5602129952934303
+          }
+        ],
+        "normalGrowth": -0.5602129952934303,
         "outliersRemoved": [],
-        "validGrowthCount": 0
+        "validGrowthCount": 1
       },
       "operatingCashFlow": {
         "observations": [],
@@ -268,8 +328,15 @@
         "validGrowthCount": 0
       }
     },
-    "latestStatementPeriod": null,
-    "latestGrowthObservationPeriod": null,
+    "latestStatementPeriod": {
+      "year": 2026,
+      "quarter": 3,
+      "periodEnd": "2026-09-30"
+    },
+    "latestGrowthObservationPeriod": {
+      "year": 2026,
+      "quarter": 3
+    },
     "notes": [
       "Sign changes and near-zero denominators are excluded from percentage growth and treated as turnaround/base-effect conditions.",
       "Extreme reported growth remains visible in observations but is not allowed to dominate sustainable growth."
@@ -294,7 +361,7 @@
     "required": false,
     "status": "PASS",
     "reason": null,
-    "baseToPrice": 2.2202421229151343,
+    "baseToPrice": 1.9168052298995997,
     "thresholds": {
       "low": 0.25,
       "high": 3.0
